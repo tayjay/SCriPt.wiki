@@ -2,14 +2,14 @@ This is the start
 
 ## Setting up your environment
 
-These instructions will guide you through setting up a new SCP:SL server locally for testing. If you already have a server with EXILED installed jump to Step 3 to the plugin specific instructions.
+These instructions will guide you through setting up a new SCP:SL server locally for testing. If you already have a server with EXILED installed jump to Step 4 to the plugin specific instructions.
 
 1. First off, if you don't have one, we need a game server to run this on. This can be your local computer if you want. Follow [NorthWood's Instructions](https://en.scpslgame.com/index.php?title=Guide:Hosting_a_server) to setup a local SCP:SL server. 
 2. Then install the latest [EXILED](https://github.com/Exiled-Team/EXILED) version.
-3. Get the latest version of the SCriPt.dll plugin from the releases page and place it in your EXILED plugins folder.
-4. Get the latest release of [MoonSharp.Interpreter.dll](https://github.com/moonsharp-devs/moonsharp/releases/latest) (Currently 2.0.0.0) from their releases page and place it in your EXILED plugins "dependencies" subfolder.
-5. Run the server once, then check the directory where you ran the `LocalAdmin` file. You should see a `Scripts` folder. This is where you will place your lua scripts.
-6. Add your SteamID to the Owner permission on the server.
+3. Add your SteamID to the Owner permission on the server so you can run commands.
+4. Get the latest version of the SCriPt.dll plugin from the releases page and place it in your EXILED plugins folder.
+5. Get the latest release of [MoonSharp.Interpreter.dll](https://github.com/moonsharp-devs/moonsharp/releases/latest) (Currently 2.0.0.0) from their releases page and place it in your EXILED plugins "dependencies" subfolder.
+6. Run the server once, then check the directory where you ran the `LocalAdmin` file. You should see a `Scripts` folder. This is where you will place your lua scripts.
 7. Make sure you can connect to the server. Direct Connect to ```127.0.0.1``` if it's running on your local computer.
 
 
