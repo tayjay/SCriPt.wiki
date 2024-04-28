@@ -14,3 +14,10 @@ The target audience of this plugin is between a few groups:
  - Server Owners that have a repetitive task that they believe could be automated
 
 If you are running a verified server, be sure to check <https://scpslgame.com/Verified_server_rules.pdf> to make sure your scripts are not breaking any rules.
+
+### Important Reminders
+
+- Back up important data before executing any new or unknown scripts.
+- Research Lua scripting principles and best practices for secure coding.
+- Never run scripts from untrusted sources.
+- By using this plugin, you acknowledge and agree to the terms of this disclaimer.
