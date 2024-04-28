@@ -6,7 +6,7 @@ This can be useful for:
 
 The `Timing` global variable provides functions for creating and managing coroutines.
 
-### Timing:CallDelayed
+## CallDelayed
 Call a function after a delay.
 
 ```lua
@@ -15,7 +15,7 @@ Timing:CallDelayed(5, function()
 end)
 ```
 
-### Timing:CallPeriodically
+## CallPeriodically
 Call a function at regular intervals for a certain duration.
 
 ```lua
@@ -26,7 +26,7 @@ end)
 
 ```
 
-### Timing:CallCoroutine
+## CallCoroutine
 
 Call a coroutine.
 
@@ -44,7 +44,7 @@ end)
 
 `coroutine.yield` can currently only be used in CallCoroutine, if you want to use `CallDelayed` and have a break in it use `CallCoroutine` and start function with `coroutine.yield(delay)`
 
-### Arguments
+## Using Arguments
 These functions can also be called with arguments. The arguments need to be passed along in an object[].
 
 ```lua
@@ -52,4 +52,20 @@ Timing:CallDelayed(5, function(word1, word2)
     print('This will be printed after 5 seconds')
     print('The arguments are: ' .. word1 .. ' ' .. word2)
 end, {'Hello',' World!'})
+```
+
+## KillCoroutine
+Executing these functions will return a CoroutineHandle object. If you store this object in your script it can be used later to kill the coroutine early.
+
+Alias `Timing:Kill`
+```lua
+local tag = Timing:CallCoroutine(function()
+    print('This will be printed immediately')
+    while true do
+        print('This will be printed every second')
+        coroutine.yield(1)
+    end
+end)
+...
+Timing:KillCoroutine(tag)
 ```
