@@ -902,30 +902,30 @@ Events related to commands being received and executed.
 
 ## Scp106 (Larry/OldMan)
 
-**Attacking**
+### **Attacking**
 
-**Teleporting**
+### **Teleporting**
 
-**Stalking**
+### **Stalking**
 
-**ExitStalking**
+### **ExitStalking**
 
 ---
 
 ## Scp173 (Peanut)
 
-**Blinking**
+### **Blinking**
 
-**BlinkingRequest**
+### **BlinkingRequest**
 
-**PlacingTantrum**
+### **PlacingTantrum**
 
-**UsingBreakneckSpeeds**
+### **UsingBreakneckSpeeds**
 
 ---
 ## Scp244 (Vase)
 
-**UsingScp244**
+### **UsingScp244**
 
 | Type | Member   |
 | --- |----------|
@@ -933,7 +933,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | Scp244 | Scp244 |
 
-**DamagingScp244**
+### **DamagingScp244**
 
 | Type | Member   |
 | --- |----------|
@@ -941,7 +941,7 @@ Events related to commands being received and executed.
 | DamageHandler | Handler |
 | bool | IsAllowed |
 
-**OpeningScp244**
+### **OpeningScp244**
 
 | Type | Member   |
 | --- |----------|
@@ -952,7 +952,7 @@ Events related to commands being received and executed.
 
 ## Scp330 (Candy)
 
-**InteractingScp330**
+### **InteractingScp330**
 
 | Type | Member   |
 | --- |----------|
@@ -962,7 +962,7 @@ Events related to commands being received and executed.
 | int | UsageCount |
 | bool | ShouldSever |
 
-**DroppingScp330**
+### **DroppingScp330**
 
 | Type | Member   |
 | --- |----------|
@@ -971,7 +971,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | Scp330 | Scp330 |
 
-**EatingScp330**
+### **EatingScp330**
 
 | Type | Member   |
 | --- |----------|
@@ -979,7 +979,7 @@ Events related to commands being received and executed.
 | ICandy | Candy |
 | bool | IsAllowed |
 
-**EatenScp330**
+### **EatenScp330**
 
 | Type | Member   |
 | --- |----------|
@@ -990,96 +990,96 @@ Events related to commands being received and executed.
 
 ## Scp914
 
-**UpgradingPickup**
+### **UpgradingPickup**
 
-**UpgradingInventoryItem**
+### **UpgradingInventoryItem**
 
-**UpgradingPlayer**
+### **UpgradingPlayer**
 
-**Activating**
+### **Activating**
 
 ---
 
 ## Scp939 (Dog)
 
-**ChangingFocus**
+### **ChangingFocus**
 
-**Lunging**
+### **Lunging**
 
-**PlacingAmnesticCloud**
+### **PlacingAmnesticCloud**
 
-**PlayingVoice**
+### **PlayingVoice**
 
-**SavingVoice**
+### **SavingVoice**
 
-**PlayingSound**
+### **PlayingSound**
 
-**Clawed**
+### **Clawed**
 
-**ValidatingVisibility**
+### **ValidatingVisibility**
 
 ---
 
 ## Scp3114 (Skeleton)
 
-**Disguising**
+### **Disguising**
 
-**Disguised**
+### **Disguised**
 
-**TryUseBody**
+### **TryUseBody**
 
-**Revealed**
+### **Revealed**
 
-**Revealing**
+### **Revealing**
 
-**VoiceLines**
+### **VoiceLines**
 
 ---
 
 ## Server
 
-**WaitingForPlayers**
+### **WaitingForPlayers**
 
-**RoundStarted**
+### **RoundStarted**
 
-**EndingRound**
+### **EndingRound**
 
-**RoundEnded**
+### **RoundEnded**
 
-**RestartingRound**
+### **RestartingRound**
 
-**ReportingCheater**
+### **ReportingCheater**
 
-**RespawningTeam**
+### **RespawningTeam**
 
-**AddingUnitName**
+### **AddingUnitName**
 
-**LocalReporting**
+### **LocalReporting**
 
-**ChoosingStartTeamQueue**
+### **ChoosingStartTeamQueue**
 
-**ReloadedConfigs**
+### **ReloadedConfigs**
 
-**ReloadedTranslations**
+### **ReloadedTranslations**
 
-**ReloadedGameplay**
+### **ReloadedGameplay**
 
-**ReloadedRA**
+### **ReloadedRA**
 
-**ReloadedPlugins**
+### **ReloadedPlugins**
 
-**ReloadedPermissions**
+### **ReloadedPermissions**
 
 ---
 
 ## Warhead
 
-**Stopping**
+### **Stopping**
 
-**Starting**
+### **Starting**
 
-**ChangingLeverStatus**
+### **ChangingLeverStatus**
 
-**Detonated**
+### **Detonated**
 
-**Detonating**
+### **Detonating**
