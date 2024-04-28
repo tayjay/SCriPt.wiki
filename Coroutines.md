@@ -4,7 +4,7 @@ This can be useful for:
 - running code that needs to wait for a certain condition to be met
 - running code that needs to be executed at regular intervals
 
-The Timing global variable provides functions for creating and managing coroutines.
+The `Timing` global variable provides functions for creating and managing coroutines.
 
 ### Timing:CallDelayed
 Call a function after a delay.
