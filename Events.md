@@ -16,7 +16,7 @@ Some events have an alias associated. For example, `Events.Scp049...` can also b
 ## Cassie
 Events related to the in-game announcer.
 
-### Events.Cassie.SendingCassieMessage
+### SendingCassieMessage
 
 | Type | Member   |
 | --- |----------|
@@ -29,7 +29,7 @@ Events related to the in-game announcer.
 ## Command
 Events related to commands being received and executed.
 
-**Events.Command.RemoteAdminCommand**
+### RemoteAdminCommand
 
 | Type | Member   |
 | --- |----------|
@@ -37,7 +37,7 @@ Events related to commands being received and executed.
 | string | Command |
 | string[] | Arguments |
 
-**Events.Command.RemoteAdminCommandExecuted**
+### RemoteAdminCommandExecuted
 
 | Type | Member    |
 | --- |-----------|
@@ -47,7 +47,7 @@ Events related to commands being received and executed.
 | bool | Result    |
 | string | Response  |
 
-**Events.Command.ConsoleCommand**
+### ConsoleCommand
 
 | Type | Member   |
 | --- |----------|
@@ -55,7 +55,7 @@ Events related to commands being received and executed.
 | string | Command |
 | string[] | Arguments |
 
-**Events.Command.ConsoleCommandExecuted**
+### ConsoleCommandExecuted
 
 | Type | Member    |
 | --- |-----------|
@@ -65,7 +65,7 @@ Events related to commands being received and executed.
 | bool | Result    |
 | string | Response  |
 
-**Events.Command.PlayerGameConsoleCommand**
+### PlayerGameConsoleCommand
 
 | Type | Member   |
 | --- |----------|
@@ -73,7 +73,7 @@ Events related to commands being received and executed.
 | string | Command |
 | string[] | Arguments |
 
-**Events.Command.PlayerGameConsoleCommandExecuted**
+### PlayerGameConsoleCommandExecuted
 
 | Type | Member    |
 | --- |-----------|
@@ -85,7 +85,7 @@ Events related to commands being received and executed.
 
 
 ## Item
-**Events.Item.ChangingAmmo**
+### ChangingAmmo
 
 | Type | Member   |
 | --- |----------|
@@ -96,7 +96,7 @@ Events related to commands being received and executed.
 | byte | NewAmmo |
 | bool | IsAllowed |
 
-**Events.Item.ChangingAttachments**
+### ChangingAttachments
 
 | Type | Member   |
 | --- |----------|
@@ -109,7 +109,7 @@ Events related to commands being received and executed.
 | Item | Item |
 | Player | Player |
 
-**Events.Item.ReceivingPreference**
+### ReceivingPreference
 
 | Type | Member   |
 | --- |----------|
@@ -121,7 +121,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | Player | Player |
 
-**Events.Item.KeycardInteracting**
+### KeycardInteracting
 
 | Type | Member   |
 | --- |----------|
@@ -130,7 +130,7 @@ Events related to commands being received and executed.
 | Door | Door |
 | bool | IsAllowed |
 
-**Events.Item.Swinging**
+### Swinging
 
 | Type | Member   |
 | --- |----------|
@@ -138,7 +138,7 @@ Events related to commands being received and executed.
 | Item | Item |
 | bool | IsAllowed |
 
-**Events.Item.ChargingJailbird**
+### ChargingJailbird
 
 | Type | Member   |
 | --- |----------|
@@ -146,7 +146,7 @@ Events related to commands being received and executed.
 | Item | Item |
 | bool | IsAllowed |
 
-**Events.Item.UsingRadioPickupBattery**
+### UsingRadioPickupBattery
 
 | Type | Member   |
 | --- |----------|
@@ -156,7 +156,7 @@ Events related to commands being received and executed.
 | float | Drain |
 ---
 ## Map
-**Events.Map.PlacingBulletHole**
+### PlacingBulletHole
 
 | Type | Member   |
 | --- |----------|
@@ -165,7 +165,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | Player | Player |
     
-**Events.Map.PlacingBlood**
+### PlacingBlood
     
 | Type | Member   |
 | --- |----------|
@@ -174,7 +174,7 @@ Events related to commands being received and executed.
 | Vector3 | Position |
 | bool | IsAllowed |
     
-**Events.Map.AnnouncingDecontamination**
+### AnnouncingDecontamination
 
 | Type | Member   |
 | --- |----------|
@@ -182,7 +182,7 @@ Events related to commands being received and executed.
 | DecontaminationState | State |
 | DecontaminationController.DecontaminationPhase.PhaseFunction | PhaseFunction |
 
-**Events.Map.AnnouncingScpTermination**
+### AnnouncingScpTermination
 
 | Type | Member   |
 | --- |----------|
@@ -193,7 +193,7 @@ Events related to commands being received and executed.
 | CustomDamageHandler | DamageHandler |
 | bool | IsAllowed |
 
-**Events.Map.AnnouncingNtfEntrance**
+### AnnouncingNtfEntrance
 
 | Type | Member   |
 | --- |----------|
@@ -202,20 +202,20 @@ Events related to commands being received and executed.
 | int | UnitNumber |
 | bool | IsAllowed |
 
-**Events.Map.GeneratorActivating**
+### GeneratorActivating
 
 | Type | Member   |
 | --- |----------|
 | Generator | Generator |
 | bool | IsAllowed |
 
-**Events.Map.Decontaminating**
+### Decontaminating
 
 | Type | Member   |
 | --- |----------|
 | bool | IsAllowed |
 
-**Events.Map.ExplodingGrenade**
+### ExplodingGrenade
 
 | Type | Member   |
 | --- |----------|
@@ -225,7 +225,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | Player | Player |
 
-**Events.Map.SpawningItem**
+### SpawningItem
 
 | Type | Member   |
 | --- |----------|
@@ -234,7 +234,7 @@ Events related to commands being received and executed.
 | Door | TriggerDoor |
 | bool | IsAllowed |
 
-**Events.Map.FillingLocker**
+### FillingLocker
 
 | Type | Member   |
 | --- |----------|
@@ -242,13 +242,13 @@ Events related to commands being received and executed.
 | LockerChamber | LockerChamber |
 | bool | IsAllowed |
 
-**Events.Map.Generated**
+### Generated
 
 | Type | Member   |
 | --- |----------|
 
 
-**Events.Map.ChangingIntoGrenade**
+### ChangingIntoGrenade
 
 | Type | Member   |
 | --- |----------|
@@ -256,7 +256,7 @@ Events related to commands being received and executed.
 | ItemType | Type |
 | bool | IsAllowed |
 
-**Events.Map.ChangedIntoGrenade**
+### ChangedIntoGrenade
 
 | Type | Member   |
 | --- |----------|
@@ -264,7 +264,7 @@ Events related to commands being received and executed.
 | Projectile | Projectile |
 | double | FuseTime (DEPRICATED) |
 
-**Events.Map.TurningOffLights**
+### TurningOffLights
 
 | Type | Member   |
 | --- |----------|
@@ -272,19 +272,19 @@ Events related to commands being received and executed.
 | float | Duration |
 | bool | IsAllowed |
 
-**Events.Map.PickupAdded**
+### PickupAdded
 
 | Type | Member   |
 | --- |----------|
 | Pickup | Pickup |
 
-**Events.Map.PickupDestroyed**
+### PickupDestroyed
     
 | Type | Member   |
 | --- |----------|
 | Pickup | Pickup |
 
-**Events.Map.SpawningTeamVehicle**
+### SpawningTeamVehicle
 
 | Type | Member   |
 | --- |----------|
@@ -293,7 +293,7 @@ Events related to commands being received and executed.
 ---
 ## Player
 
-**Events.Player.PreAuthenticating**
+### PreAuthenticating
 
 | Type | Member   |
 | --- |----------|
@@ -307,14 +307,14 @@ Events related to commands being received and executed.
 | ConnectionRequest | Request |
 | bool | IsAllowed |
 
-**Events.Player.ReservedSlot**
+### ReservedSlot
 
 | Type | Member   |
 | --- |----------|
 | string | UserId |
 | bool | HasReservedSlot |
 
-**Events.Player.Kicking**
+### Kicking
 
 | Type | Member   |
 | --- |----------|
@@ -323,14 +323,14 @@ Events related to commands being received and executed.
 | string | FullMessage |
 | bool | IsAllowed |
 
-**Events.Player.Kicked**
+### Kicked
 
 | Type | Member   |
 | --- |----------|
 | Player | Player |
 | string | Reason |
     
-**Events.Player.Banning**
+### Banning
     
 | Type | Member   |
 | --- |----------|
@@ -341,7 +341,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | Player | Player |
 
-**Events.Player.Banned**
+### Banned
 
 | Type | Member   |
 | --- |----------|
@@ -351,7 +351,7 @@ Events related to commands being received and executed.
 | BanHandler.BanType | Type |
 | bool | IsForced |
     
-**Events.Player.EarningAchievement**
+### EarningAchievement
 
 | Type | Member   |
 | --- |----------|
@@ -359,7 +359,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | Player | Player |
 
-**Events.Player.UsingItem**
+### UsingItem
 
 | Type | Member   |
 | --- |----------|
@@ -369,7 +369,7 @@ Events related to commands being received and executed.
 | float | Cooldown |
 | bool | IsAllowed |
 
-**Events.Player.UsingItemCompleted**
+### UsingItemCompleted
 
 | Type | Member   |
 | --- |----------|
@@ -378,7 +378,7 @@ Events related to commands being received and executed.
 | Player | Player |
 | bool | IsAllowed |
 
-**Events.Player.UsedItem**
+### UsedItem
 
 | Type | Member   |
 | --- |----------|
@@ -387,7 +387,7 @@ Events related to commands being received and executed.
 | Player | Player |
 
 
-**Events.Player.CancellingItemUse**
+### CancellingItemUse
 
 | Type | Member   |
 | --- |----------|
@@ -396,7 +396,7 @@ Events related to commands being received and executed.
 | Player | Player |
 | bool | IsAllowed |
 
-**Events.Player.CancelledItemUse**
+### CancelledItemUse
 
 | Type | Member   |
 | --- |----------|
@@ -404,13 +404,13 @@ Events related to commands being received and executed.
 | Item | Item |
 | Player | Player |
 
-**Events.Player.Interacted**
+### Interacted
 
 | Type | Member   |
 | --- |----------|
 | Player | Player |
 
-**Events.Player.SpawnedRagdoll**
+### SpawnedRagdoll
 
 | Type | Member   |
 | --- |----------|
@@ -424,14 +424,14 @@ Events related to commands being received and executed.
 | Ragdoll | Ragdoll |
 | Player | Player |
 
-**Events.Player.ActivatingWarheadPanel**
+### ActivatingWarheadPanel
 
 | Type | Member   |
 | --- |----------|
 | Player | Player |
 | bool | IsAllowed |
 
-**Events.Player.ActivatingWorkstation**
+### ActivatingWorkstation
 
 | Type | Member   |
 | --- |----------|
@@ -440,7 +440,7 @@ Events related to commands being received and executed.
 | WorkstationController.WorkstationStatus| Status |
 | bool | IsAllowed |
 
-**Events.Player.DeactivatingWorkstation**
+### DeactivatingWorkstation
 
 | Type | Member   |
 | --- |----------|
@@ -449,31 +449,31 @@ Events related to commands being received and executed.
 | WorkstationController.WorkstationStatus| Status |
 | bool | IsAllowed |
 
-**Events.Player.Joined**
+### Joined
 
 | Type | Member   |
 | --- |----------|
 | Player | Player |
 
-**Events.Player.Verified**
+### Verified
 
 | Type | Member   |
 | --- |----------|
 | Player | Player |
 
-**Events.Player.Left**
+### Left
 
 | Type | Member   |
 | --- |----------|
 | Player | Player |
 
-**Events.Player.Destroying**
+### Destroying
 
 | Type | Member   |
 | --- |----------|
 | Player | Player |
 
-**Events.Player.Hurting**
+### Hurting
 
 | Type | Member   |
 | --- |----------|
@@ -483,7 +483,7 @@ Events related to commands being received and executed.
 | CustomDamageHandler | DamageHandler |
 | bool | IsAllowed |
 
-**Events.Player.Hurt**
+### Hurt
 
 | Type | Member   |
 | --- |----------|
@@ -493,7 +493,7 @@ Events related to commands being received and executed.
 | PlayerStatsSystem.DamageHandlerBase.HandlerOutput | HandlerOutput |
 | CustomDamageHandler | DamageHandler |
 
-**Events.Player.Dying**
+### Dying
 
 | Type | Member                     |
 | --- |----------------------------|
@@ -503,7 +503,7 @@ Events related to commands being received and executed.
 | CustomDamageHandler | DamageHandler |
 | bool | IsAllowed                 |
 
-**Events.Player.Died**
+### Died
 
 | Type | Member   |
 | --- |----------|
@@ -512,7 +512,7 @@ Events related to commands being received and executed.
 | RoleTypeId | TargetOldRole |
 | CustomDamageHandler | DamageHandler |
 
-**Events.Player.ChangingRole**
+### ChangingRole
 
 | Type       | Member   |
 |------------|----------|
@@ -525,7 +525,7 @@ Events related to commands being received and executed.
 | RoleSpawnFlags | SpawnFlags |
 | bool | IsAllowed |
 
-**Events.Player.ThrownProjectile**
+### ThrownProjectile
 
 | Type | Member   |
 | --- |----------|
@@ -534,7 +534,7 @@ Events related to commands being received and executed.
 | Item | Item |
 | Pickup | Pickup |
 
-**Events.Player.ThrowingRequest**
+### ThrowingRequest
 
 | Type | Member   |
 | --- |----------|
@@ -543,7 +543,7 @@ Events related to commands being received and executed.
 | Item | Item |
 | ThrowRequest | RequestType |
 
-**Events.Player.DroppingItem**
+### DroppingItem
 
 | Type | Member   |
 | --- |----------|
@@ -552,7 +552,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | bool | IsThrown |
 
-**Events.Player.DroppedItem**
+### DroppedItem
 
 | Type | Member   |
 | --- |----------|
@@ -560,13 +560,13 @@ Events related to commands being received and executed.
 | Pickup | Pickup |
 | bool | WasThrown |
 
-**Events.Player.DroppingNothing**
+### DroppingNothing
 
 | Type | Member   |
 | --- |----------|
 | Player | Player |
 
-**Events.Player.PickingUpItem**
+### PickingUpItem
 
 | Type | Member   |
 | --- |----------|
@@ -574,7 +574,7 @@ Events related to commands being received and executed.
 | Pickup | Pickup |
 | bool | IsAllowed |
 
-**Events.Player.Handcuffing**
+### Handcuffing
 
 | Type | Member   |
 | --- |----------|
@@ -582,7 +582,7 @@ Events related to commands being received and executed.
 | Player | Target |
 | bool | IsAllowed |
 
-**Events.Player.RemovingHandcuffs**
+### RemovingHandcuffs
 
 | Type | Member   |
 | --- |----------|
@@ -590,14 +590,14 @@ Events related to commands being received and executed.
 | Player | Target |
 | bool | IsAllowed |
 
-**Events.Player.IntercomSpeaking**
+### IntercomSpeaking
 
 | Type | Member   |
 | --- |----------|
 | Player | Player |
 | bool | IsAllowed |
 
-**Events.Player.Shot**
+### Shot
 
 | Type | Member   |
 | --- |----------|
@@ -612,7 +612,7 @@ Events related to commands being received and executed.
 | Player | Target |
 | bool | CanHurt |
 
-**Events.Player.Shooting**
+### Shooting
 
 | Type | Member   |
 | --- |----------|
@@ -624,7 +624,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 
 
-**Events.Player.EnteringPocketDimension**
+### EnteringPocketDimension
 
 | Type | Member   |
 | --- |----------|
@@ -632,7 +632,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | Player | Scp106 |
 
-**Events.Player.EscapingPocketDimension**
+### EscapingPocketDimension
 
 | Type | Member   |
 | --- |----------|
@@ -640,7 +640,7 @@ Events related to commands being received and executed.
 | Vector3 | TeleportPosition |
 | bool | IsAllowed |
 
-**Events.Player.FailingEscapePocketDimension**
+### FailingEscapePocketDimension
 
 | Type | Member   |
 | --- |----------|
@@ -648,14 +648,14 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | PocketDimensionTeleport | Teleporter |
 
-**Events.Player.EnteringKillerCollision**
+### EnteringKillerCollision
 
 | Type | Member   |
 | --- |----------|
 | Player | Player |
 | bool | IsAllowed |
 
-**Events.Player.ReloadingWeapon**
+### ReloadingWeapon
 
 | Type | Member   |
 | --- |----------|
@@ -664,7 +664,7 @@ Events related to commands being received and executed.
 | Item | Item |
 | bool | IsAllowed |
 
-**Events.Player.Spawning**
+### Spawning
 
 | Type | Member   |
 | --- |----------|
@@ -673,7 +673,7 @@ Events related to commands being received and executed.
 | Vector3 | Position |
 | float | HorizontalRotation |
 
-**Events.Player.Spawned**
+### Spawned
 
 | Type | Member   |
 | --- |----------|
@@ -682,7 +682,7 @@ Events related to commands being received and executed.
 | SpawnReason | Reason |
 | RoleSpawnFlags | SpawnFlags |
 
-**Events.Player.ChangedItem**
+### ChangedItem
 
 | Type | Member   |
 | --- |----------|
@@ -690,7 +690,7 @@ Events related to commands being received and executed.
 | Item | Item |
 | Item | OldItem |
 
-**Events.Player.ChangingItem**
+### ChangingItem
 
 | Type | Member   |
 | --- |----------|
@@ -698,7 +698,7 @@ Events related to commands being received and executed.
 | Item | Item |
 | bool | IsAllowed |
 
-**Events.Player.ChangingGroup**
+### ChangingGroup
 
 | Type | Member   |
 | --- |----------|
@@ -706,7 +706,7 @@ Events related to commands being received and executed.
 | UserGroup | NewGroup |
 | bool | IsAllowed |
 
-**Events.Player.InteractingDoor**
+### InteractingDoor
 
 | Type | Member   |
 | --- |----------|
@@ -714,7 +714,7 @@ Events related to commands being received and executed.
 | Door | Door |
 | bool | IsAllowed |
 
-**Events.Player.InteractingElevator**
+### InteractingElevator
 
 | Type | Member   |
 | --- |----------|
@@ -723,7 +723,7 @@ Events related to commands being received and executed.
 | Lift | Lift |
 | bool | IsAllowed |
 
-**Events.Player.InteractingLocker**
+### InteractingLocker
 
 | Type | Member   |
 | --- |----------|
@@ -734,7 +734,7 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 
 
-**Events.Player.TriggeringTesla**
+### TriggeringTesla
 
 | Type | Member   |
 | --- |----------|
@@ -746,157 +746,157 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 | bool | DisableTesla |
 
-**Events.Player.UnlockingGenerator**
+### UnlockingGenerator
 
-**Events.Player.OpeningGenerator**
+### OpeningGenerator
 
-**Events.Player.ClosingGenerator**
+### ClosingGenerator
 
-**Events.Player.ActivatingGenerator**
+### ActivatingGenerator
 
-**Events.Player.StoppingGenerator**
+### StoppingGenerator
 
-**Events.Player.ReceivingEffect**
+### ReceivingEffect
 
-**Events.Player.IssuingMute**
+### IssuingMute
 
-**Events.Player.RevokingMute**
+### RevokingMute
 
-**Events.Player.UsingRadioBattery**
+### UsingRadioBattery
 
-**Events.Player.ChangingRadioPreset**
+### ChangingRadioPreset
 
-**Events.Player.UsingMicroHIDEnergy**
+### UsingMicroHIDEnergy
 
-**Events.Player.DroppingAmmo**
+### DroppingAmmo
 
-**Events.Player.DroppedAmmo**
+### DroppedAmmo
 
-**Events.Player.InteractingShootingTarget**
+### InteractingShootingTarget
 
-**Events.Player.DamagingShootingTarget**
+### DamagingShootingTarget
 
-**Events.Player.FlippingCoin**
+### FlippingCoin
 
-**Events.Player.TogglingFlashlight**
+### TogglingFlashlight
 
-**Events.Player.UnloadingWeapon**
+### UnloadingWeapon
 
-**Events.Player.AimingDownSight**
+### AimingDownSight
 
-**Events.Player.TogglingWeaponFlashlight**
+### TogglingWeaponFlashlight
 
-**Events.Player.DryfiringWeapon**
+### DryfiringWeapon
 
-**Events.Player.VoiceChatting**
+### VoiceChatting
 
-**Events.Player.MakingNoise**
+### MakingNoise
 
-**Events.Player.Jumping**
+### Jumping
 
-**Events.Player.Landing**
+### Landing
 
-**Events.Player.Transmitting**
+### Transmitting
 
-**Events.Player.ChangingMoveState**
+### ChangingMoveState
 
-**Events.Player.ChangingSpectatedPlayer**
+### ChangingSpectatedPlayer
 
-**Events.Player.TogglingNoClip**
+### TogglingNoClip
 
-**Events.Player.TogglingOverwatch**
+### TogglingOverwatch
 
-**Events.Player.TogglingRadio**
+### TogglingRadio
 
-**Events.Player.SearchingPickup**
+### SearchingPickup
 
-**Events.Player.SendingAdminChatMessage**
+### SendingAdminChatMessage
 
-**Events.Player.PlayerDamageWindow**
+### PlayerDamageWindow
 
-**Events.Player.DamagingDoor**
+### DamagingDoor
 
-**Events.Player.ItemAdded**
+### ItemAdded
 
-**Events.Player.ItemRemoved**
+### ItemRemoved
 
-**Events.Player.KillingPlayer**
+### KillingPlayer
 
-**Events.Player.EnteringEnvironmentalHazard**
+### EnteringEnvironmentalHazard
 
-**Events.Player.StayingOnEnvironmentalHazard**
+### StayingOnEnvironmentalHazard
 
-**Events.Player.ExitingEnvironmentalHazard**
+### ExitingEnvironmentalHazard
 
-**Events.Player.ChangingNickname**
+### ChangingNickname
 
 ---
 
 ## Scp049 (Doctor)
 
-**Events.Scp049.FinishingRecall**
+### FinishingRecall
 
-**Events.Scp049.StartingRecall**
+### StartingRecall
 
-**Events.Scp049.ActivatingSense**
+### ActivatingSense
 
-**Events.Scp049.SendingCall**
+### SendingCall
 
-**Events.Scp049.Attacking**
+### Attacking
 
 ---
 
 ## Scp0492 (Zombie)
 
-**Events.Scp0492.TriggeringBloodlust**
+### TriggeringBloodlust
 
-**Events.Scp0492.ConsumedCorpse**
+### ConsumedCorpse
 
-**Events.Scp0492.ConsumingCorpse**
+### ConsumingCorpse
 
 ---
 
 ## Scp079 (Computer/Camera)
 
-**Events.Scp079.ChangingCamera**
+### ChangingCamera
 
-**Events.Scp079.GainingExperience**
+### GainingExperience
 
-**Events.Scp079.GainingLevel**
+### GainingLevel
 
-**Events.Scp079.InteractingTesla**
+### InteractingTesla
 
-**Events.Scp079.TriggeringDoor**
+### TriggeringDoor
 
-**Events.Scp079.ElevatorTeleporting**
+### ElevatorTeleporting
 
-**Events.Scp079.LockingDown**
+### LockingDown
 
-**Events.Scp079.ChangingSpeakerStatus**
+### ChangingSpeakerStatus
 
-**Events.Scp079.Recontained**
+### Recontained
 
-**Events.Scp079.Pinging**
+### Pinging
 
-**Events.Scp079.RoomBlackout**
+### RoomBlackout
 
-**Events.Scp079.ZoneBlackout**
+### ZoneBlackout
 
 ---
 
 ## Scp096 (ShyGuy)
 
-**Events.Scp096.Enraging**
+### Enraging
 
-**Events.Scp096.CalmingDown**
+### CalmingDown
 
-**Events.Scp096.AddingTarget**
+### AddingTarget
 
-**Events.Scp096.StartPryingGate**
+### StartPryingGate
 
-**Events.Scp096.Charging**
+### Charging
 
-**Events.Scp096.TryingNotToCry**
+### TryingNotToCry
 
 ---
 
