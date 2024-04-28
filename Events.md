@@ -16,7 +16,7 @@ Some events have an alias associated. For example, `Events.Scp049...` can also b
 ## Cassie
 Events related to the in-game announcer.
 
-**Events.Cassie.SendingCassieMessage**
+### Events.Cassie.SendingCassieMessage
 
 | Type | Member   |
 | --- |----------|
