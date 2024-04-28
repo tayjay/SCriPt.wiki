@@ -16,6 +16,8 @@ Some events have an alias associated. For example, `Events.Scp049...` can also b
 ## Cassie
 Events related to the in-game announcer.
 
+`Events.Cassie.*`
+
 ### SendingCassieMessage
 
 | Type | Member   |
@@ -28,6 +30,8 @@ Events related to the in-game announcer.
 
 ## Command
 Events related to commands being received and executed.
+
+`Events.Command.*`
 
 ### RemoteAdminCommand
 
@@ -85,6 +89,9 @@ Events related to commands being received and executed.
 
 
 ## Item
+
+`Events.Item.*`
+
 ### ChangingAmmo
 
 | Type | Member   |
@@ -156,6 +163,9 @@ Events related to commands being received and executed.
 | float | Drain |
 ---
 ## Map
+
+`Events.Map.*`
+
 ### PlacingBulletHole
 
 | Type | Member   |
@@ -292,6 +302,8 @@ Events related to commands being received and executed.
 | bool | IsAllowed |
 ---
 ## Player
+
+`Events.Player.*`
 
 ### PreAuthenticating
 
@@ -834,6 +846,8 @@ Events related to commands being received and executed.
 
 ## Scp049 (Doctor)
 
+`Events.Scp049.*` or `Events.Doctor.*`
+
 ### FinishingRecall
 
 ### StartingRecall
@@ -848,6 +862,8 @@ Events related to commands being received and executed.
 
 ## Scp0492 (Zombie)
 
+`Events.Scp0492.*` or `Events.Zombie.*`
+
 ### TriggeringBloodlust
 
 ### ConsumedCorpse
@@ -857,6 +873,8 @@ Events related to commands being received and executed.
 ---
 
 ## Scp079 (Computer/Camera)
+
+`Events.Scp079.*` or `Events.Computer.*` or `Events.Camera.*`
 
 ### ChangingCamera
 
@@ -886,6 +904,8 @@ Events related to commands being received and executed.
 
 ## Scp096 (ShyGuy)
 
+`Events.Scp096.*` or `Events.ShyGuy.*`
+
 ### Enraging
 
 ### CalmingDown
@@ -902,6 +922,8 @@ Events related to commands being received and executed.
 
 ## Scp106 (Larry/OldMan)
 
+`Events.Scp106.*` or `Events.Larry.*` or `Events.OldMan.*`
+
 ### **Attacking**
 
 ### **Teleporting**
@@ -914,6 +936,8 @@ Events related to commands being received and executed.
 
 ## Scp173 (Peanut)
 
+`Events.Scp173 .*` or `Events.Peanut.*`
+
 ### **Blinking**
 
 ### **BlinkingRequest**
@@ -924,6 +948,8 @@ Events related to commands being received and executed.
 
 ---
 ## Scp244 (Vase)
+
+`Events.Scp244 .*` or `Events.Vase.*`
 
 ### **UsingScp244**
 
@@ -951,6 +977,8 @@ Events related to commands being received and executed.
 ---
 
 ## Scp330 (Candy)
+
+`Events.Scp330 .*` or `Events.Candy.*`
 
 ### **InteractingScp330**
 
@@ -990,6 +1018,8 @@ Events related to commands being received and executed.
 
 ## Scp914
 
+`Events.Scp914.*`
+
 ### **UpgradingPickup**
 
 ### **UpgradingInventoryItem**
@@ -1001,6 +1031,8 @@ Events related to commands being received and executed.
 ---
 
 ## Scp939 (Dog)
+
+`Events.Scp939.*` or `Events.Dog.*`
 
 ### **ChangingFocus**
 
@@ -1022,6 +1054,8 @@ Events related to commands being received and executed.
 
 ## Scp3114 (Skeleton)
 
+`Events.Scp3114.*` or `Events.Skeleton.*`
+
 ### **Disguising**
 
 ### **Disguised**
@@ -1037,6 +1071,8 @@ Events related to commands being received and executed.
 ---
 
 ## Server
+
+`Events.Server.*`
 
 ### **WaitingForPlayers**
 
@@ -1073,6 +1109,8 @@ Events related to commands being received and executed.
 ---
 
 ## Warhead
+
+`Events.Warhead.*`
 
 ### **Stopping**
 
