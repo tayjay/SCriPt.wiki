@@ -66,6 +66,8 @@ Most of this code is boilerplate, but let's break it down:
 
 Now, when a player joins the server, a broadcast message will be sent welcoming them to the server. The print function is used so you can see it happen in the console too.
 
+For more real examples of scripts check out the [Example Scripts Page](https://github.com/tayjay/SCriPt/wiki/Example-Scripts)
+
 ## Using other Plugins
 
 I am currently working on an API that will allow developers to add events and globals to your code.
