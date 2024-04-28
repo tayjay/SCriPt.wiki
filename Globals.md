@@ -1,5 +1,7 @@
 The following are global variables that can be accessed from anywhere in the code.
 
+Globals can be accessed from anywhere in your code
+
 ### AdminToys
 For spawning and interacting with Admin Toys. These are Unity Primitive objects that can be spawned in the game such as cubes, spheres, and lights.
 
@@ -26,7 +28,7 @@ For interacting with the in-game announcer.
 ### Timing
 For creating and managing coroutines.
 
-*See Coroutines Section for more info*
+*See [Coroutines](https://github.com/tayjay/SCriPt/wiki/Coroutines) for more info*
 
 | Type | Function             | Arguments                                         |
 |------|----------------------|---------------------------------------------------|
@@ -44,9 +46,8 @@ For interacting with the LCZ decontamination sequence.
 
 ### Events
 For subscribing to events.
-```
-See Events section
-```
+
+*See [Events Section](https://github.com/tayjay/SCriPt/wiki/Events) for more info*
 
 ### Facility
 For interacting with the Map/Facility.
