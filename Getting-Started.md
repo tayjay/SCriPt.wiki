@@ -1,4 +1,8 @@
-### Setting up your environment
+This is the start
+
+## Setting up your environment
+
+These instructions will guide you through setting up a new SCP:SL server locally for testing. If you already have a server with EXILED installed jump to Step 3 to the plugin specific instructions.
 
 1. First off, if you don't have one, we need a game server to run this on. This can be your local computer if you want. Follow [NorthWood's Instructions](https://en.scpslgame.com/index.php?title=Guide:Hosting_a_server) to setup a local SCP:SL server. 
 2. Then install the latest [EXILED](https://github.com/Exiled-Team/EXILED) version.
@@ -9,7 +13,7 @@
 7. Make sure you can connect to the server. Direct Connect to ```127.0.0.1``` if it's running on your local computer.
 
 
-### Scripts Structure
+## Scripts Structure
 
 If you check the "Scripts" folder, you will see a few folders. Here's how they work:
 
@@ -17,7 +21,7 @@ If you check the "Scripts" folder, you will see a few folders. Here's how they w
 - **AutoLoad**: These scripts are ran when the server starts, all scripts in this folder run in the same context, and can talk to eachother if needed.
 - Anything in the root of the "Scripts" folder will not be ran automatically, they can be triggered in RemoteAdmin but someone with the "SCriPt.Execute" permission. They are ran in a seperate context from the AutoLoad files.
 
-### Hello World
+## Hello World
 
 Like any good programming tutorial, let's start with a "Hello World" script. Create a new file in the "Scripts/AutoLoad" folder called "HelloWorld.lua" and put the following code in it:
 
@@ -27,7 +31,7 @@ print('Hello, World!')
 
 When you launch the server, you will see ```[Info] [Lua] Hello, World!``` in the console. It doesn't do anything fancy, but if you see this then you're ready to proceed.
 
-### Writing your first script
+## Writing your first script
 
 The start of any good project is a plan. What do you want to do? In this example I want the server to automatically do the following:
 - When a player joins, they are greeted with a message
@@ -62,7 +66,7 @@ Most of this code is boilerplate, but let's break it down:
 
 Now, when a player joins the server, a broadcast message will be sent welcoming them to the server. The print function is used so you can see it happen in the console too.
 
-### Another Example
+## Another Example
 
 I miss the Skeleton from Halloween 2023, so I want to add a chance that a player can spawn as Scp3114 at the start of the game. There are plugins that do this already, see my "TTAddons". But let's try it ourselves.
 
@@ -103,7 +107,7 @@ Put this in a file ```Scp3114.lua```. Now you have a choice
 - Place the file in ```Scripts/AutoLoad``` and it will run when the server starts. If you do this I suggest removing the self:unload() line.
 - Place the file directly in ```Scripts```. Run it using RemoteAdmin in the lobby if you only want to add him once in awhile. ```script load Scp3114.lua```
 
-### Custom Commands?
+## Custom Commands?
 
 Technically, this plugin can create custom command, both general player and RemoteAdmin. Let's try an example:
 
@@ -154,7 +158,7 @@ function cassie:onPlayerGameConsoleCommandExecuted(args)
 end
 ```
 
-Now if a player uses the `~` console, they can type ```!cassie <word>``` and it will be sent to Cassie. I wouldn't recommend using the command on a large server, but it servers as an example.
+Now if a player uses the `~` console, they can type ```!cassie <word>``` and it will be sent to Cassie. I wouldn't recommend using the command on a large server, but it works as an example.
 
 ## Using other Plugins
 
