@@ -20,4 +20,4 @@ If you are running a verified server, be sure to check <https://scpslgame.com/Ve
 - Back up important data before executing any new or unknown scripts.
 - Research Lua scripting principles and best practices for secure coding.
 - Never run scripts from untrusted sources.
-- By using this plugin, you acknowledge and agree to the terms of this disclaimer.
+- By using this plugin, you acknowledge and agree to the terms of the [Disclaimer](https://github.com/tayjay/SCriPt/wiki/Disclaimer).
