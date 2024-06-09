@@ -7,9 +7,9 @@ For spawning and interacting with Admin Toys. These are Unity Primitive objects 
 
 | Type      | Function          | Arguments                                                                                           |
 |-----------|-------------------|-----------------------------------------------------------------------------------------------------|
-| Primitive | AdminToys:Spawn   | string name <br/>Vector3 position <br/>Quaternion rotation <br/>Color color                         |
-| Primitive | AdminToys:Destroy | string name                                                                                         |
-| Primitive | AdminToys:Create  | PrimitiveType type <br/>Vector3 position <br/>Vector3 rotation <br/> Vector3 scale <br/>Color color |
+| [Primitive](https://exiled-team.github.io/EXILED/api/Exiled.API.Features.Toys.Primitive.html) | AdminToys:Spawn   | string name <br/>Vector3 position <br/>Quaternion rotation <br/>Color color                         |
+| [Primitive](https://exiled-team.github.io/EXILED/api/Exiled.API.Features.Toys.Primitive.html) | AdminToys:Destroy | string name                                                                                         |
+| [Primitive](https://exiled-team.github.io/EXILED/api/Exiled.API.Features.Toys.Primitive.html) | AdminToys:Create  | PrimitiveType type <br/>Vector3 position <br/>Vector3 rotation <br/> Vector3 scale <br/>Color color |
 
 ### Cassie
 For interacting with the in-game announcer.
@@ -32,10 +32,12 @@ For creating and managing coroutines.
 
 | Type | Function             | Arguments                                         |
 |------|----------------------|---------------------------------------------------|
-| void | Timing:CallDelayed   | float delay <br/>Function action                  |
-| void | Timing:CallDelayed   | float delay <br/>Function action <br/>object[] args |
-| void | Timing:CallCoroutine | Function action                                    |
-| void | Timing:CallCoroutine | Function action <br/>object[] args                 |
+| CoroutineHandle | Timing:CallDelayed   | float delay <br/>Function action                  |
+| CoroutineHandle | Timing:CallDelayed   | float delay <br/>Function action <br/>object[] args |
+| CoroutineHandle | Timing:CallCoroutine | Function action                                    |
+| CoroutineHandle | Timing:CallCoroutine | Function action <br/>object[] args                 |
+| void | Timing:KillCoroutine | CoroutineHandle handle |
+| void | Timing:Kill | CoroutineHandle handle |
 
 ### Decon
 For interacting with the LCZ decontamination sequence.

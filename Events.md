@@ -13,6 +13,10 @@ When the event is triggered, your function will be called. Information on what a
 
 Some events have an alias associated. For example, `Events.Scp049...` can also be accessed as `Events.Doctor...`
 
+Some events have an `IsAllowed` argument. If you set this to false, the action will be blocked. This is useful for preventing certain actions from happening.
+Events that don't include this variable are usuall called after the event has occured.
+You can usually tell by the 'tense' of the event name.
+
 ## Cassie
 Events related to the in-game announcer.
 
@@ -35,7 +39,7 @@ Events related to commands being received and executed.
 `Events.Command.*`
 
 ### RemoteAdminCommand
-The server recieves a command from RemoteAdmin
+The server received a command from RemoteAdmin
 
 | Type | Member   |
 | --- |----------|
@@ -55,7 +59,7 @@ The server has processed and is returning the result of a RemoteAdmin command
 | string | Response  |
 
 ### ConsoleCommand
-A local admin command has been recieved
+A local admin command has been received
 
 | Type | Member   |
 | --- |----------|
@@ -966,6 +970,9 @@ A player is leaving an environmental hazard
 ### ChangingNickname
 Trying to change the nickname of a player
 
+### ChangingDangerState
+A player is changing their danger state, from SCP-1853
+
 ---
 
 ## Scp049 (Doctor)
@@ -1252,7 +1259,7 @@ Skeleton has revealed its true form
 Skeleton is trying to remove its disguise
 
 ### **VoiceLines**
-A random voiceline is player from the Skeleton
+A random voiceline is playing from the Skeleton
 
 ---
 

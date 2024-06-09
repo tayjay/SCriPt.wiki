@@ -1,5 +1,3 @@
-This is the start
-
 ## Setting up your environment
 
 These instructions will guide you through setting up a new SCP:SL server locally for testing. If you already have a server with EXILED installed jump to Step 4 to the plugin specific instructions.
@@ -8,7 +6,10 @@ These instructions will guide you through setting up a new SCP:SL server locally
 2. Then install the latest [EXILED](https://github.com/Exiled-Team/EXILED) version.
 3. Add your SteamID to the Owner permission on the server so you can run commands.
 4. Get the latest version of the SCriPt.dll plugin from the releases page and place it in your EXILED plugins folder.
-5. Get the latest release of [MoonSharp.Interpreter.dll](https://github.com/moonsharp-devs/moonsharp/releases/latest) (Currently 2.0.0.0) from their releases page and place it in your EXILED plugins "dependencies" subfolder.
+5. Get the latest release of [MoonSharp.Interpreter.dll](https://github.com/moonsharp-devs/moonsharp/releases/latest) (Currently 2.0.0.0) 
+   1. Download `moonsharp_release_2.0.0.0.zip` from their releases page
+   2. Extract it and navigate to the `\interpreter\net40` subfolder and find `MoonSharp.Interpreter.dll`
+   3. Place it in your EXILED plugins "dependencies" subfolder.
 6. Run the server once, then check the directory where you ran the `LocalAdmin` file. You should see a `Scripts` folder. This is where you will place your lua scripts.
 7. Make sure you can connect to the server. Direct Connect to ```127.0.0.1``` if it's running on your local computer.
 
@@ -19,7 +20,7 @@ If you check the "Scripts" folder, you will see a few folders. Here's how they w
 
 - **Global**: These scripts are ran when any script is loaded, and are meant to be used for custom global variables and functions.
 - **AutoLoad**: These scripts are ran when the server starts, all scripts in this folder run in the same context, and can talk to eachother if needed.
-- Anything in the root of the "Scripts" folder will not be ran automatically, they can be triggered in RemoteAdmin but someone with the "SCriPt.Execute" permission. They are ran in a seperate context from the AutoLoad files.
+- Anything in the root of the "Scripts" folder will not be ran automatically, they can be triggered in RemoteAdmin by someone with the "SCriPt.Execute" permission. They are ran in a seperate context from the AutoLoad files.
 
 ## Hello World
 
@@ -75,4 +76,3 @@ For now though, as long as whatever you need to do can be ran by in the RA conso
 
     Server:RACommand("command")
 
-Variables from your Lua code can be concatenated onto the command as needed, such as PlayerIDs.
