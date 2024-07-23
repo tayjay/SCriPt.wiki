@@ -61,7 +61,7 @@ end
 Most of this code is boilerplate, but let's break it down:
 - ```hello_user = {}``` creates a table to hold our functions. It's best practice to keep all your functions in a table to avoid conflicts with other scripts. The table name can be any unique name you want.
 - ```hello_user:load()...``` and ```hello_user:unload()``` are special functions that are called when the script is loaded and unloaded. This is where you should add and remove your event listeners. They are **automatically** called when the scripts loads and unloads.
-- ```Events.Player.Joined:add(self.onPlayerJoined)``` adds the ```onPlayerJoined``` function to the Player.Joined event. This means that when a player joins the server, the onPlayerJoined function will be called.
+- ```Events.Player.Joined:add(hello_user.onPlayerJoined)``` adds the ```onPlayerJoined``` function to the Player.Joined event. This means that when a player joins the server, the onPlayerJoined function will be called.
 - ```function hello_user:onPlayerJoined(args)``` is the function that will be called when a player joins the server. It takes a single argument, args, which contains information about the player that joined.
 - ```Server:Broadcast("Welcome to the server, " .. args.Player.Nickname .. "!")``` sends a message to all players on the server welcoming the new player.
 
@@ -71,8 +71,6 @@ For more real examples of scripts check out the [Example Scripts Page](https://g
 
 ## Using other Plugins
 
-I am currently working on an API that will allow developers to add events and globals to your code.
-For now though, as long as whatever you need to do can be ran by in the RA console you can use the following:
+See the [Extensions](https://github.com/tayjay/SCriPt/wiki/Extensions) page for information on how to use other plugins in your scripts.
 
-    Server:RACommand("command")
-
+You can always call RemoteAdmin commands using the `Server:RACommand("command")` function. This is limited to what RemoteAdmin commands a plugin exposes, but it's a good start.

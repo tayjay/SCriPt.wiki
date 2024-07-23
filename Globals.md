@@ -25,6 +25,32 @@ For interacting with the in-game announcer.
 | bool | Cassie:IsValidWord     | string word                                                                                                             |
 | bool | Cassie:IsValidSentence | string sentence                                                                                                         |
 
+### Config
+For interacting with script configs.
+
+*See [Config Section](https://github.com/tayjay/SCriPt/wiki/Script-Configs) for more info*
+
+| Type | Function       | Arguments                           |
+|------|----------------|-------------------------------------|
+| int | Config:Load    | string key <br/>int defaultValue    |
+| float | Config:LoadInt | string key <br/>int defaultValue    |
+| float | Config:Load    | string key <br/>float defaultValue  |
+| float | Config:LoadFloat | string key <br/>float defaultValue  |
+| string | Config:Load    | string key <br/>string defaultValue |
+| string | Config:LoadString | string key <br/>string defaultValue |
+| bool | Config:Load    | string key <br/>bool defaultValue   |
+| bool | Config:LoadBool | string key <br/>bool defaultValue   |
+| int | Config:Save    | string key <br/>int value           |
+| float | Config:SaveInt | string key <br/>int value           |
+| float | Config:Save    | string key <br/>float value         |
+| float | Config:SaveFloat | string key <br/>float value         |
+| string | Config:Save    | string key <br/>string value        |
+| string | Config:SaveString | string key <br/>string value        |
+| bool | Config:Save    | string key <br/>bool value          |
+| bool | Config:SaveBool | string key <br/>bool value          |
+
+The `Load` functions are used to create and retrieve a value from the config file. The `Save` functions are used to update the value in the config file.
+
 ### Timing
 For creating and managing coroutines.
 
@@ -103,6 +129,17 @@ For interacting with the server.
 | void | Server:SendBroadcast | string message <br/>float duration |
 | object | Server:GetSessionVariable | string key |
 | void | Server:SetSessionVariable | string key <br/>object value |
+
+### Store
+For interacting with persistent storage.
+
+*See [Persistence Section](https://github.com/tayjay/SCriPt/wiki/Persistence) for more info*
+
+| Type  | Function       | Arguments                               |
+|-------|----------------|-----------------------------------------|
+| Table | Store:Load    | string key <br/>Table defaultValue = {} |
+| void  | Store:Save    | string key <br/>Table value             |
+
 
 ### Warhead
 For interacting with the warhead.
