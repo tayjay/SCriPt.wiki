@@ -143,3 +143,17 @@ For interacting with persistent storage.
 
 ### Warhead
 For interacting with the warhead.
+
+| Type | Variable | Interaction |
+|------|----------|-------------|
+| float | Warhead.DetonationTimer | Get/Set     |
+| bool | Warhead.LeverStatus | Get/Set     |
+
+| Type | Function       | Arguments |
+|------|----------------|-----------|
+| void | Warhead:Start  | |
+| void | Warhead:Stop   | |
+| void | Warhead:Lock   | |
+| void | Warhead:Unlock | |
+| void | Warhead:Shake  | |
+

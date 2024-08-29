@@ -48,3 +48,5 @@ Proxy objects found here overwrite the available functions and variables referen
 
 ### TeslaGate
 
+### CommandSender
+

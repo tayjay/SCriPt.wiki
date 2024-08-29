@@ -170,6 +170,3 @@ connector.AddType(typeof(OtherType));
 // Make sure the name is unique
 connector.AddGlobal(typeof(OtherGlobals), "OtherGlobal");
 ```
-
-## Custom Events
-So

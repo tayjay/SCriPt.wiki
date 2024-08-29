@@ -1,6 +1,10 @@
 Events can be subscribed to in order to run code when a certain action is taken in game. To use this, you need to create a function that will accept the arguments given by the event
 ```lua
-function MyFunction(args)
+function MyFunction(args) -- If the event table below has values
+    -- Do something
+end
+
+function MyFunction() -- If the event table below has no values
     -- Do something
 end
 ```
@@ -847,131 +851,435 @@ A tesla gate is attempting to shock in the presence of a player
 ### UnlockingGenerator
 A player is unlocking a generator in HCZ
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Generator | Generator |
+| bool | IsAllowed |
+
 ### OpeningGenerator
 A player is opening the door on a generator
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Generator | Generator |
+| bool | IsAllowed |
 
 ### ClosingGenerator
 A player is closing the door on a generator
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Generator | Generator |
+| bool | IsAllowed |
+
 ### ActivatingGenerator
 A player is turning on a generator
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Generator | Generator |
+| bool | IsAllowed |
 
 ### StoppingGenerator
 A player is turning off a generator
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Generator | Generator |
+| bool | IsAllowed |
+
 ### ReceivingEffect
-A player is recieving a status effect
+A player is receiving a status effect
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| StatusEffectBase | Effect |
+| float | Duration |
+| byte | Intensity |
+| byte | CurrentIntensity |
+| bool | IsAllowed |
 
 ### IssuingMute
 Attempting to mute a player
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| bool | IsAllowed |
+| bool | IsIntercom |
+
 ### RevokingMute
 Attempting to remove the mute on a player
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| bool | IsAllowed |
+| bool | IsIntercom |
 
 ### UsingRadioBattery
 Attempting to drain the battery of a radio a player is holding
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Radio | Radio |
+| float | Drain |
+| bool | IsAllowed |
+
 ### ChangingRadioPreset
 A player is trying to change the range on their held radio
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Radio | Radio |
+| RadioRange | OldValue |
+| RadioRange | NewValue |
+| bool | IsAllowed |
+
+"Short", "Medium", "Long", "Ultra"
 
 ### UsingMicroHIDEnergy
 A player is using a MicroHID and is attempting to drain energy.
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| MicroHID | MicroHID |
+| HidState | CurrentState |
+| float | Drain |
+| bool | IsAllowed |
+
+
+
 ### DroppingAmmo
 A player is trying to drop ammo
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| AmmoType | AmmoType |
+| ushort | Amount |
+| bool | IsAllowed |
+
 
 ### DroppedAmmo
 A player has dropped ammo
 
+| Type               | Member      |
+|--------------------|-------------|
+| Player             | Player      |
+| AmmoType           | AmmoType    |
+| ushort             | Amount      |
+| List\<AmmoPickup\> | AmmoPickups |
+
 ### InteractingShootingTarget
 A player is trying to interact with a shooting target
+
+| Type | Member         |
+| --- |----------------|
+| Player | Player         |
+| ShootingTarget | ShootingTarget |
+| ShootingTargetButton | TargetButton   |
+| bool | IsAllowed       |
+| int | maxHp           |
+| int | autoResetTime   |
 
 ### DamagingShootingTarget
 A player is damaing a shooting target
 
+| Type | Member         |
+| --- |----------------|
+| Player | Player         |
+| ShootingTarget | ShootingTarget |
+| float | Amount         |
+| float | Distance       |
+| Item | Item           |
+| AttackerDamageHandler | DamageHandler |
+| Vector3 | HitLocation  |
+| bool | IsAllowed       |
+
 ### FlippingCoin
 A player is flipping a coin
+
+| Type | Member         |
+| --- |----------------|
+| Player | Player         |
+| Item | Item           |
+| bool | IsTails        |
+| bool | IsAllowed       |
 
 ### TogglingFlashlight
 A player has turned on/off their held flashlight
 
+| Type       | Member     |
+|------------|------------|
+| Player     | Player     |
+| Flashlight | Flashlight |
+| Item       | Item       |
+| bool | NewState   |
+| bool | IsAllowed   |
+
 ### UnloadingWeapon
 A player is trying to unload the clip from their gun (Holding reload)
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Firearm | Firearm |
+| Item | Item |
+| bool | IsAllowed |
 
 ### AimingDownSight
 A player is trying to ADS
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Firearm | Firearm |
+| Item | Item |
+| bool | AdsIn |
+| bool | AdsOut |
+
 ### TogglingWeaponFlashlight
 A player is trying to turn on/off the flashlight on their gun, if available.
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Firearm | Firearm |
+| Item | Item |
+| bool | IsAllowed |
+| bool | NewState |
 
 ### DryfiringWeapon
 A player is trying to shoot their gun with no ammo
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Firearm | Firearm |
+| Item | Item |
+| bool | IsAllowed |
+
 ### VoiceChatting
 A player is trying to talk in-game
+
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| VoiceMessage | VoiceMessage |
+| VoiceModuleBase | VoiceModule  |
+| bool | IsAllowed     |
 
 ### MakingNoise
 A player is making a noise that SCP-939 can see
 
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| float | Distance     |
+| bool | IsAllowed     |
+
 ### Jumping
 A player is trying to Jump
 
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| Vector3 | Direction   |
+| float | Speed         |
+| bool | IsAllowed     |
+
 ### Landing
-A player has landed on the groud.
+A player has landed on the ground.
+
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
 
 ### Transmitting
 A player is using a radio to talk to other players.
 
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| VoiceModuleBase | VoiceModule  |
+| bool | IsTransmitting |
+| bool | IsAllowed     |
+
 ### ChangingMoveState
 A player is trying to change their Move State (Walking/Running/Sneaking)
+
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| PlayerMovementState | OldState |
+| PlayerMovementState | NewState |
+| bool | IsAllowed     |
 
 ### ChangingSpectatedPlayer
 A spectator is changing the player they are spectating. Haven't had luck with preventing or changing this.
 
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| Player | OldTarget    |
+| Player | NewTarget    |
+
 ### TogglingNoClip
 A player has pressed the NoClip keybind. This triggers regardless of player permissions but is blocked if they don't have it. Input can be taken and used for other purposes.
+
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| bool | IsEnabled     |
+| bool | IsAllowed     |
 
 ### TogglingOverwatch
 An admin is changing to the Overwatch role to keep an eye on the game. 
 
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| bool | IsEnabled     |
+| bool | IsAllowed     |
+
 ### TogglingRadio
 A player is trying to turn on/off their Radio
+
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| Item | Item         |
+| Radio | Radio       |
+| bool | NewState     |
+| bool | IsAllowed     |
 
 ### SearchingPickup
 Called before a player searches a Pickup.
 
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| SearchSession | SearchSession |
+| SearchCompletor | SearchCompletor |
+| float | SearchTime   |
+| bool | IsAllowed     |
+| Pickup | Pickup       |
+
+
 ### SendingAdminChatMessage
 A player is trying to send a message to the Admin Chat
+
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| string | Message     |
+| bool | IsAllowed     |
 
 ### PlayerDamageWindow
 A player is damaging a window
 
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| Window | Window       |
+| DamageHandler | Handler |
+| bool | IsAllowed     |
+Damage done is stored in Handler.Damage (float)
+
 ### DamagingDoor
 A player is damaging a door
+
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| Door | Door         |
+| float | Damage       |
+| bool | IsAllowed     |
+| DoorDamageType | DamageType |
 
 ### ItemAdded
 An item has been added to a player's inventory
 
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| Item | Item         |
+| Pickup | Pickup       |
+
 ### ItemRemoved
 An item has been removed from a player's inventory
+
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| Item | Item         |
+| Pickup | Pickup       |
 
 ### KillingPlayer
 Invoked before KillPlayer is called.
 
+| Type | Member       |
+| --- |--------------|
+| Player | Player       |
+| DamageHandlerBase | Handler      |
+
 ### EnteringEnvironmentalHazard
 A player has entered an environmental hazard such as SCP244, amnesia cloud, 106 sinkhole, and 173 tantrum
+
+| Type   | Member       |
+|--------|--------------|
+| Player | Player       |
+| Hazard | Hazard      |
+| bool   | IsAllowed    |
 
 ### StayingOnEnvironmentalHazard
 A player is still inside an environmental hazard
 
+| Type   | Member       |
+|--------|--------------|
+| Player | Player       |
+| Hazard | Hazard      |
+
 ### ExitingEnvironmentalHazard
 A player is leaving an environmental hazard
+
+| Type   | Member       |
+|--------|--------------|
+| Player | Player       |
+| Hazard | Hazard      |
+| bool   | IsAllowed    |
 
 ### ChangingNickname
 Trying to change the nickname of a player
 
+| Type   | Member  |
+|--------|---------|
+| Player | Player  |
+| string | OldName |
+| string | NewName |
+
 ### ChangingDangerState
 A player is changing their danger state, from SCP-1853
+
+| Type   | Member  |
+|--------|---------|
+| Player | Player  |
+| DangerStackBase | Danger |
+| DangerType | Type |
+| bool | IsActivating |
+| bool | IsEnding |
+| Player | EncounteredPlayer |
+| bool | IsAllowed |
 
 ---
 
@@ -982,17 +1290,57 @@ A player is changing their danger state, from SCP-1853
 ### FinishingRecall
 Doctor's Recall ability is finishing
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Scp049Role | Scp049 |
+| Player | Target |
+| Ragdoll | Ragdoll |
+| bool | IsAllowed |
+
 ### StartingRecall
 Doctor's Recall ability is starting
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Scp049Role | Scp049 |
+| Player | Target |
+| Ragdoll | Ragdoll |
+| bool | IsAllowed |
 
 ### ActivatingSense
 Doctor activating their sense ability
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Scp049Role | Scp049 |
+| Player | Target |
+| bool | IsAllowed |
+| float | FailedCooldown |
+|  float | Cooldown |
+| float | Duration |
+
 ### SendingCall
 Doctor is using teh Call ability
 
+| Type | Member    |
+| --- |-----------|
+| Player | Player    |
+| Scp049Role | Scp049    |
+| float | Duration  |
+| bool | IsAllowed |
+
 ### Attacking
 Doctor is attempting to attack
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Scp049Role | Scp049 |
+| Player | Target |
+| bool | IsAllowed |
 
 ---
 
@@ -1003,11 +1351,33 @@ Doctor is attempting to attack
 ### TriggeringBloodlust
 The bloodlust ability is being activated for a zombie
 
+| Type        | Member    |
+|-------------|-----------|
+| Player      | Player    |
+| Scp0492Role | Scp0492   |
+| Player      | Target    |
+| bool        | IsAllowed |
+
 ### ConsumedCorpse
 A zombie has consumed a corpse
 
+| Type        | Member    |
+|-------------|-----------|
+| Player      | Player    |
+| Scp0492Role | Scp0492   |
+| Ragdoll     | Ragdoll    |
+| float | ConsumeHealth |
+
 ### ConsumingCorpse
 A zombe is trying to consume a corpse.
+
+| Type        | Member    |
+|-------------|-----------|
+| Player      | Player    |
+| Scp0492Role | Scp0492   |
+| Ragdoll     | Ragdoll    |
+| ConsumeError | ErrorCode |
+| bool        | IsAllowed |
 
 ---
 
@@ -1270,71 +1640,174 @@ A random voiceline is playing from the Skeleton
 ### **WaitingForPlayers**
 The lobby has started and server is ready to accept players
 
+| Type | Member   |
+| --- |----------|
+
 ### **RoundStarted**
 Players have been given their roles and the round has begun
+
+| Type | Member   |
+| --- |----------|
 
 ### **EndingRound**
 Confirming if round ending critera is met
 
+| Type | Member       |
+| --- |--------------|
+| LeadingTeam | LeadingTeam  |
+| SumInfo_ClassList | ClassList    |
+| bool | IsRoundEnded |
+| bool  | IsForceEnded |
+| bool | IsAllowed    |
+
 ### **RoundEnded**
 The round has ended, showing end of round card
+
+| Type | Member       |
+| --- |--------------|
+| LeadingTeam | LeadingTeam  |
+| SumInfo_ClassList | ClassList    |
+| int | TimeToRestart |
 
 ### **RestartingRound**
 Round is restarting, called after round end timer has completed or manually by admin
 
+| Type | Member   |
+| --- |----------|
+
 ### **ReportingCheater**
 A player is reporting a cheater
+
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Player | Target |
+| int | ServerPort |
+| string | Reason |
+| bool | IsAllowed |
 
 ### **RespawningTeam**
 The team with the most tickets is respawning as part of the 5 minute respawn timer.
 
+| Type | Member               |
+| --- |----------------------|
+| List\<Player\> | Players              |
+| int | MaximumRespawnAmount |
+| SpawnableTeamType | nextKnownTeam        |
+| SpawnableTeamHandlerBase | SpawnableTeam |
+| Queue\<RoleTypeId\> | SpawnQueue           |
+| bool | IsAllowed            |
+
 ### **AddingUnitName**
 Choosing a unit name/number for an NTF group
+
+| Type | Member   |
+| --- |----------|
+| UnitNamingRule | UnitNamingRule |
+| bool | IsAllowed |
 
 ### **LocalReporting**
 A player is sending a complaint about a player to the local server administrators.
 
+| Type | Member   |
+| --- |----------|
+| Player | Player |
+| Player | Target |
+| string | Reason |
+| bool | IsAllowed |
+
 ### **ChoosingStartTeamQueue**
 Invoked before choosing the Team than player will get.
+
+| Type | Member           |
+| --- |------------------|
+| List\<Team\> | TeamRespawnQueue |
+| bool | IsAllowed        |
 
 ### SelectingRespawnTeam
 Invoked before selecting the team that will respawn
 
+| Type | Member   |
+| --- |----------|
+| SpawnableTeamType | Team |
+
 ### **ReloadedConfigs**
 Invoked after the "reload configs" command is ran.
+
+| Type | Member   |
+| --- |----------|
 
 ### **ReloadedTranslations**
 Invoked after the "reload translations" command is ran.
 
+| Type | Member   |
+| --- |----------|
+
 ### **ReloadedGameplay**
 Invoked after the "reload gameplay" command is ran.
+
+| Type | Member   |
+| --- |----------|
 
 ### **ReloadedRA**
 Invoked after the "reload remoteadminconfigs" command is ran.
 
+| Type | Member   |
+| --- |----------|
+
 ### **ReloadedPlugins**
 Invoked after the "reload plugins" command is ran.
 
+| Type | Member   |
+| --- |----------|
+
 ### **ReloadedPermissions**
 Invoked after the "reload permissions" command is ran.
+
+| Type | Member   |
+| --- |----------|
 
 ---
 
 ## Warhead
 
-`Events.Warhead.*`
+`Events.Warhead.*` or `Events.Nuke.*`
 
 ### **Stopping**
 Invoked before stopping the warhead.
 
+| Type   | Member  |
+|--------|---------|
+| Player | Player  |
+| bool   | IsAllowed |
+
 ### **Starting**
 Invoked before starting the warhead.
+
+| Type   | Member  |
+|--------|---------|
+| Player | Player  |
+| bool   | IsAllowed |
+| bool | IsAuto |
 
 ### **ChangingLeverStatus**
 Invoked before changing the warhead lever status.
 
+| Type   | Member  |
+|--------|---------|
+| Player | Player  |
+| bool   | IsAllowed |
+| bool | CurrentState |
+
 ### **Detonated**
 Invoked after the warhead has been detonated.
 
+| Type   | Member  |
+|--------|---------|
+
 ### **Detonating**
 Invoked before detonating the warhead.
+
+| Type   | Member  |
+|--------|---------|
+| bool   | IsAllowed |

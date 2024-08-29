@@ -63,9 +63,10 @@ local tag = Timing:CallCoroutine(function()
     print('This will be printed immediately')
     while true do
         print('This will be printed every second')
-        coroutine.yield(1)
+        coroutine.yield(Timing.WaitForSeconds(1))
     end
 end)
 ...
 Timing:KillCoroutine(tag)
 ```
+Note: Coroutines are stored per script, and will also be killed when the script is unloaded.

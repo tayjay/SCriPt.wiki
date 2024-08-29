@@ -29,20 +29,15 @@ function scp3114:onRoundStarted()
         -- Change the player's role to Scp3114
         player:ChangeRole('Scp3114')
     end
- 
-    -- This will unregister the event, so it doesn't trigger again. If you want this to continue through restarts you can remove this line.
-    self:unload()
 end
 ```
 
-Put this in a file ```Scp3114.lua```. Now you have a choice
-- Place the file in ```Scripts/AutoLoad``` and it will run when the server starts. If you do this I suggest removing the self:unload() line.
-- Place the file directly in ```Scripts```. Run it using RemoteAdmin in the lobby if you only want to add him once in awhile. ```script load Scp3114.lua```
+Put this in a file ```Scp3114.lua```. 
+Place the file in ```Scripts``` and it will run when the server starts.
 
 ## Custom Commands
 
-If you place a script in the `Scripts/Commands` directory, it will attempt to load it as a command object. These commands are registered to Remote Admin or the client `~` and will have a help entry and auto-complete like any plugin command.
-The `Scripts/Commands` directory is loaded automatically after the `Scripts/AutoLoad` directory.
+By specifying some key variables into your script table you can tell SCriPt that it should be loaded as a command. These commands are registered to RemoteAdmin or the client `~` and will have a help entry and auto-complete like any plugin command.
 
 Here is an example of a command that will list all the words CASSIE can say.
 

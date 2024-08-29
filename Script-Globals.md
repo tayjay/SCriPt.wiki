@@ -24,6 +24,10 @@ PlayerPoints = {
 
 -- Function to give a player points
 function PlayerPoints.Give(player, amount) -- (Player, number)
+    if player.DoNotTrack then -- If the player has opted out of tracking
+        print("Player " .. player.Nickname .. " has opted out of tracking.")
+        return
+    end
     local user_id = player.UserId:gsub('@', '_') -- Get the key for the user in "players", replacing the @ as it causing issues being a key
     if not PlayerPoints.players[user_id] then -- If they don't exist, create them
         PlayerPoints.players[user_id] = ${
@@ -36,6 +40,10 @@ end
 
 -- Function to take points from a player
 function PlayerPoints.Take(player, amount) -- (Player, number)
+    if player.DoNotTrack then -- If the player has opted out of tracking
+        print("Player " .. player.Nickname .. " has opted out of tracking.")
+        return
+    end
     local user_id = player.UserId:gsub('@', '_')
     if not PlayerPoints.players[user_id] then
         PlayerPoints.players[user_id] = ${
@@ -48,6 +56,10 @@ end
 
 -- Function to get a player's points
 function PlayerPoints.Get(player) -- (Player)
+    if player.DoNotTrack then -- If the player has opted out of tracking
+        print("Player " .. player.Nickname .. " has opted out of tracking.")
+        return
+    end
     local user_id = player.UserId:gsub('@', '_')
     if not PlayerPoints.players[user_id] then
         PlayerPoints.players[user_id] = ${
@@ -61,6 +73,10 @@ end
 Any script can now call `PlayerPoints:Give(player, amount)`, `PlayerPoints:Take(player, amount)`, and `PlayerPoints:Get(player)` to interact with the player's points. 
 ```lua
 function my_script:OnPlayerJoin(args)
+    if not player.DoNotTrack then -- If the player has opted out of tracking
+        print("Player " .. player.Nickname .. " has opted out of tracking.")
+        return
+    end
     local points = PlayerPoints.Get(args.Player)
     PlayerPoints.Give(args.Player, 100)
     print(points)
