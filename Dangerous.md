@@ -22,41 +22,10 @@ Each of these can easily be abused.
 
 | Config Option | Description                                                                                  | Default   | Options |
 |---------------|----------------------------------------------------------------------------------------------|-----------| ------- |
-| `SandboxLevel`    | Determines what built-in lua functions are available. https://www.moonsharp.org/sandbox.html | `Soft`    | `Hard`, `Soft`, `Default`, `Complete` |
-| `SystemAccessLevel`     | Determintes whether the `io`, `file`, and `os` modules can be used. https://www.moonsharp.org/platforms.html                         | `Limited` | `Limited`, `Standard` |
-
-## SandboxLevel
-
-### Hard
-
-A sort of "hard" sandbox preset, including string, math, table, bit32 packages, constants and table iterators.
-
-### Soft
-
-A softer sandbox preset, adding metatables support, error handling, coroutine, time functions and dynamic evaluations.
-
-### Default
-
-Includes everything except "debug" as now. Beware that using this preset allows scripts unlimited access to the system.
-
-### Complete
-
-The complete package. Beware that using this preset allows scripts unlimited access to the system.
-
-## SystemAccessLevel
-
-### Limited
-
-Very limited support. Disables the `io`, `file` and parts of the `os` modules.
-
-### Standard
-
-Implements all the needed methods, going to files, environment variables, etc.
-
+| `full_access` | Enables full access to the system libraries. This includes `io`, `os`, `file` and parts of the `debug` library. | `false`   | `true/false` |
 ## Examples
 
-If you have the `SystemAccessLevel` set to `Standard` and the `SandboxLevel` set to `Default`, these scripts will work. If you have the `SystemAccessLevel` set to `Limited` and the `SandboxLevel` set to `Soft`, these scripts will not work.
-
+If you have enabled the `full_access` config option, you can use the following examples to see what is possible.
 ```lua
 -- This script will write a file to the server's filesystem
 local file = io.open("test.txt", "w")

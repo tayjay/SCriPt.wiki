@@ -2,6 +2,7 @@ Welcome to the SCriPt wiki!
 
 This will be the home for all documentation for the SCriPt plugin. Please check out the starting tutorials, and API references for writing your own Lua Scripts.
 
+
 ## Introduction
 
 This is the definitive guide to using the SCriPt "Lua -> EXILED" plugin for SCP:SL. This guide will cover all the types, events, and global variables that are available to you when writing scripts for the plugin.

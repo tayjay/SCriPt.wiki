@@ -106,7 +106,7 @@ These commands will be executed as the Server player, so be careful as it will b
 ### Hard Way
 There's technically 2 options here.
 - If all you want to do is register the types inside the plugin and access them that way you can do this inside a Global Script file.
-- If you want more control, or add a custom global variable, you'll need to use reflection to call the plugin's methods. This will require making your own EXILED plugin. If you already have one then great! If not, it's good coding practice to make one anyway. The EXILED team is building out their plugin dev guide alongside the release of EXILED 9.
+- If you want more control, or add a custom global variable, you'll need to use reflection to call the plugin's methods. This will require making your own EXILED plugin. If you already have one then great! If not, it's good coding practice to make one anyway. The EXILED team is building out their plugin dev guide.
 
 #### Using a `Script`
 
