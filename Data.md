@@ -36,13 +36,11 @@ function storage_example:onWaitingForPlayers()
     -- Increment the count whenever the server starts up
     if storage_example.data['count'] == nil then
         -- If the data doesn't exist, create it
-        storage_example.data = {
-            count = 0
-        }
+      storage_example.data['count'] = 0
     end
-    storage_example.data.count = storage_example.data.count + 1
+    storage_example.data['count'] = storage_example.data['count'] + 1
     Store:Save("storage_example", storage_example.data)
-    print("The server has been started " .. storage_example.data.count .. " times.")
+    print("The server has been started " .. storage_example.data['count'] .. " times.")
     
 end
 ```

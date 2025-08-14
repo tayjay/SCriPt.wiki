@@ -5,14 +5,14 @@ This will be the home for all documentation for the SCriPt plugin. Please check 
 
 ## Introduction
 
-This is the definitive guide to using the SCriPt "Lua -> EXILED" plugin for SCP:SL. This guide will cover all the types, events, and global variables that are available to you when writing scripts for the plugin.
+This is the definitive guide to using the SCriPt "Lua -> LabApi" plugin for SCP:SL. This guide will cover all the types, events, and global variables that are available to you when writing scripts for the plugin.
 Scripts ran by this plugin do not require any kind of compilation, 
 
-This plugin is meant to be a middle ground between plugins in "ScriptedEvents" and making an EXILED plugin. 
+This plugin is meant to be a middle ground between plugins in "ScriptedEvents" and making a full plugin. 
 ScriptedEvents is an amazing plugin if you want to make a quick game mode as long as you learn their language. I needed something with a little more control.
 
 To start, a solid understanding of Lua is beneficial. Programming knowledge in general will also let you get started.
-You will also want to understand Event Based systems, as it's the core of the plugin.
+You will also want to understand Event-Based systems, as it's the core of the plugin.
 For bonus points, knowing how MoonSharp works for its translation of Lua to C# will also be helpful.
 
 The target audience of this plugin is between a few groups:

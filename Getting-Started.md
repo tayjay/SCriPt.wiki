@@ -51,7 +51,7 @@ function hello_user:unload()
 end
 
 function hello_user:onPlayerJoined(args)
-    Server:Broadcast("Welcome to the server, " .. args.Player.Nickname .. "!")
+    Server:SendBroadcast("Welcome to the server, " .. args.Player.Nickname .. "!")
     print("Player " .. args.Player.Nickname .. " has joined the server.")
 end
 ```
@@ -60,7 +60,7 @@ Most of this code is boilerplate, but let's break it down:
 - ```hello_user:load()...``` and ```hello_user:unload()``` are special functions that are called when the script is loaded and unloaded. This is where you should add and remove your event listeners. They are **automatically** called when the scripts loads and unloads.
 - ```Events.Player.Joined:add(hello_user.onPlayerJoined)``` adds the ```onPlayerJoined``` function to the Player.Joined event. This means that when a player joins the server, the onPlayerJoined function will be called.
 - ```function hello_user:onPlayerJoined(args)``` is the function that will be called when a player joins the server. It takes a single argument, args, which contains information about the player that joined.
-- ```Server:Broadcast("Welcome to the server, " .. args.Player.Nickname .. "!")``` sends a message to all players on the server welcoming the new player.
+- ```Server:SendBroadcast("Welcome to the server, " .. args.Player.Nickname .. "!")``` sends a message to all players on the server welcoming the new player.
 
 Now, when a player joins the server, a broadcast message will be sent welcoming them. The print function is used so you can see it happen in the console too.
 

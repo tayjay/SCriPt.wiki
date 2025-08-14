@@ -1,4 +1,6 @@
-﻿I've done what I can to make most functions of a plugin accessible throuhgh Lua code. However, there are things I missed, like other plugins. Here I have included some instructions for users, and owner of those plugins to connect to the SCriPt system and allow their code to run in scripts.
+﻿# WIP: To be reimplemented with SCriPt.LabAPI
+
+I've done what I can to make most functions of a plugin accessible through Lua code. However, there are things I missed, like other plugins. Here I have included some instructions for users, and owner of those plugins to connect to the SCriPt system and allow their code to run in scripts.
 
 ## Getting Connected
 
@@ -54,27 +56,6 @@ connector.GetType().GetMethod("AddGlobal").Invoke(connector, new object[] { type
 
 Scripts you write should now have the same access as if you used the direct method.
 
-### TTCore
-
-1. Make sure your plugin start priority is before `PluginPriority.Last`
-2. In your `OnEnabled` method, add the following code:
-```csharp
-// Create a TTCore OptionalPlugin
-if(OptionalPlugin.GetReference("SCriPt", out OptionalPlugin SCriPtConnection))
-{
-    // Create the connector object
-    // Optional Second parameter for whether to attempt registering your whole assembly with MoonSharp.
-    // If you experience issues try setting the parameter to false.
-    object connector = SCriPtConnection.CallMethod("SetupConnector", this);
-
-    // Register your custom types, only reall nessescary if you don't register your whole assembly
-    TTReflection.CallMethod(connector, "AddType", typeof(MyCustomType));
-
-    // Register your global variables
-    // Make sure the name is unique
-    TTReflection.CallMethod(connector, "AddGlobal", typeof(LuaGlobals), "MyGlobal");
-}
-```
 
 ## Global Class
 

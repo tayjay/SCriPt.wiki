@@ -1,1 +1,1 @@
-_SCriPt.LabAPI v0.5.1_ | A plugin by **TayTay** | Give it a ⭐ to show your support
+_SCriPt.LabAPI v0.5.3_ | A plugin by **TayTay** | Give it a ⭐ to show your support
