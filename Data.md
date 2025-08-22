@@ -39,7 +39,6 @@ function storage_example:onWaitingForPlayers()
       storage_example.data['count'] = 0
     end
     storage_example.data['count'] = storage_example.data['count'] + 1
-    Store:Save("storage_example", storage_example.data)
     print("The server has been started " .. storage_example.data['count'] .. " times.")
     
 end
