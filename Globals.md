@@ -158,23 +158,86 @@ For controlling and monitoring the game round.
 ### SCriPt
 For creating modules, commands, and registering types in SCriPt.
 
-| Type             | Function      | Arguments                                                                                             |
-|------------------|---------------|-------------------------------------------------------------------------------------------------------|
-| LuaModule        | SCriPt:Module | string name                                                                  |
-| LuaModule        | SCriPt:Mod           | string name                                                                    |
-| LuaCustomCommand | Command       | CommandType type <br/> string name <br/> string[] aliases <br/> string description <br/> string permission <br/> Closure execute |
-| void             | RegisterType  | string typeName                                                                                       |
+| Type             | Function      | Arguments                                                                                                                        |
+|------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------|
+| LuaModule        | SCriPt:Module | string name                                                                                                                      |
+| LuaModule        | SCriPt:Mod           | string name                                                                                                                      |
+| LuaCustomCommand | SCriPt:Command       | CommandType type <br/> string name <br/> string[] aliases <br/> string description <br/> string permission <br/> Closure execute |
+| LuaCustomSettings | SCriPt:Settings | Table settings <br/> Closure callback                                                                                            |
+| void             | SCriPt:RegisterType  | string typeName                                                                                                                  |
 
 ---
 
 ### Server
 For retrieving server info and sending remote/local admin commands.
 
-| Type   | Function        | Arguments                            |
-|--------|-----------------|--------------------------------------|
-| string | RACommand       | string command                       |
-| string | RACommandAs     | string command <br/> Player player   |
-| string | LACommand       | string command                       |
-| void   | SendBroadcast   | string message <br/> ushort duration |
-| void   | Restart         |                                      |
-| void   | Shutdown        |                                      |
+| Type         | Variable                 | Interaction |
+|--------------|--------------------------|-------------|
+| int          | Server.Port              | Get         |
+| string       | Server.Name              | Get         |
+| string       | Server.IpAddress         | Get         |
+| int          | Server.PlayerCount           | Get         |
+| int          | Server.MaxPlayers        | Get         |
+| bool         | Server.IdleModeAvailable | Get/Set     |
+| bool         | Server.IdleModeActive    | Get         |
+| bool         | Server.FriendlyFire      | Get/Set     |
+| List<Player> | Server.RemoteAdmins      | Get         |
+
+| Type   | Function         | Arguments                            |
+|--------|------------------|--------------------------------------|
+| string | Server:RACommand | string command                       |
+| string | Server:RACommandAs      | string command <br/> Player player   |
+| string | Server:LACommand        | string command                       |
+| void   | Server:SendBroadcast    | string message <br/> ushort duration |
+| void   | Server:Restart          |                                      |
+| void   | Server:Shutdown         |                                      |
+
+### Settings
+For creating Server Specific Settings.
+
+| Type   | Function         | Arguments                                                                                                           |
+|--------|------------------|---------------------------------------------------------------------------------------------------------------------|
+| SSButton | `Settings:Button` | string name, <br/> string buttonText, <br/> string hint = nil                                                       |
+| SSGroupHeader | `Settings:GroupHeader` | string label, <br/> string hint = nil                                                                               |
+| SSTextArea | `Settings:TextArea` | string content                                                                                                      |
+| SSDropdownSetting | `Settings:Dropdown` | string label, <br/> string[] options, <br/> int selectedIndex, <br/> string hint = nil                              |
+| SSKeybindSetting | `Settings:Keybind` | string label, <br/> KeyCode defaultKey = KeyCode.None, <br/> string hint = nil                                      |
+| SSPlaintextSetting | `Settings:Plaintext` | string label, <br/> string content, <br/> string hint = nil, <br/> ContentType contentType = ContentType.Standard   |
+| SSSliderSetting | `Settings:Slider` | string label, <br/> float minValue, <br/> float maxValue, <br/> float defaultValue, <br/> string hint = nil         |
+| SSTwoButtonsSetting | `Settings:TwoButtons` | string label, <br/> string buttonAText, <br/> string buttonBText, <br/> defaultIsB = false, <br/> string hint = nil |
+| ServerSpecificSettingBase | `Settings:GetSettingOfPlayer` | Player player, <br/> int id |
+
+### Time
+For retrieving server and round time.
+
+| Type         | Variable             | Interaction |
+|--------------|----------------------|-------------|
+| long | Time.ServerTimeUtc   | Get         |
+| long | Time.ServerTimeLocal | Get         |
+| double | Time.RoundDuration        | Get         |
+| DateTime | Time.ServerDateTimeUtc | Get         |
+| DateTime | Time.ServerDateTimeLocal | Get         |
+| TimeSpan | Time.RoundTimeSpan | Get         |
+
+| Type   | Function         | Arguments                            |
+|--------|------------------|--------------------------------------|
+| TimeSpan | Time:MillisecondsToTimeSpan | long milliseconds                |
+| TimeSpan | Time:SecondsToTimeSpan      | double seconds                     |
+
+
+### Warhead
+Interacting with the Alpha Warhead system, which is the nuclear warhead in the game.
+
+| Type         | Variable               | Interaction |
+|--------------|------------------------|-------------|
+| double | Warhead.CooldownTime   | Get/Set     |
+| float | Warhead.DetonationTime | Get/Set     |
+| bool | Warhead.LeverStatus    | Get/Set     |
+
+| Type   | Function       | Arguments                            |
+|--------|----------------|--------------------------------------|
+| void | Warhead:Lock   |                                      |
+| void | Warhead:Unlock |                                    |
+| void | Warhead:Start  |                                    |
+| void | Warhead:Stop   |                                      |
+| void | Warhead:Shake  |                                    |

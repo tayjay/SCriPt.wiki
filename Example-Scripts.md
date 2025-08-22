@@ -51,8 +51,8 @@ cassiewords.command = SCriPt:Command(
 )
 
 function cassiewords:execute(args,sender)
-    let words = Cassie:GetAllWords()
-    let output = ''
+    local words = Cassie:GetAllWords()
+    local output = ''
     for i=1, #words do
         output = output .. ', ' .. words[i]
     end
