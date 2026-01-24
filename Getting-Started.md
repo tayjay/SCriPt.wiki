@@ -51,8 +51,8 @@ function hello_user:unload()
 end
 
 function hello_user:onPlayerJoined(args)
-    Server:SendBroadcast("Welcome to the server, " .. args.Player.Nickname .. "!")
-    print("Player " .. args.Player.Nickname .. " has joined the server.")
+    Server:SendBroadcast("Welcome to the server, " .. args.Player.DisplayName .. "!")
+    print("Player " .. args.Player.DisplayName .. " has joined the server.")
 end
 ```
 Most of this code is boilerplate, but let's break it down:
