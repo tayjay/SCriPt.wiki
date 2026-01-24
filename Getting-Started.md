@@ -43,11 +43,11 @@ Let's look at the code that will do this and break it down. Create a new file in
 hello_user = SCriPt.Module('HelloUser')
 
 function hello_user:load()
- Events.Player.Joined:add(hello_user.onPlayerJoined)
+ Events.Player.Joined.add(hello_user.onPlayerJoined)
 end
 
 function hello_user:unload()
- Events.Player.Joined:remove(hello_user.onPlayerJoined)
+ Events.Player.Joined.remove(hello_user.onPlayerJoined)
 end
 
 function hello_user:onPlayerJoined(args)
