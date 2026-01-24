@@ -7,13 +7,13 @@ scp3114 = SCriPt:Module('Scp3114')
 -- Load function, called when the script is loaded
 function scp3114:load()
     -- Add the function to the event
-    Events.Server.RoundStarted:add(scp3114.onRoundStarted)
+    Events.Server.RoundStarted.add(scp3114.onRoundStarted)
 end
 
 -- Unload function, called when the script is unloaded
 function scp3114:unload()
     -- Remove the function from the event
-    Events.Server.RoundStarted:remove(scp3114.onRoundStarted)
+    Events.Server.RoundStarted.remove(scp3114.onRoundStarted)
 end
 
 -- Function called when the round starts
