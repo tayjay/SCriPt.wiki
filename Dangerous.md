@@ -27,6 +27,9 @@ Each of these can easily be abused.
 | Config Option | Description                                                                                  | Default   | Options |
 |---------------|----------------------------------------------------------------------------------------------|-----------| ------- |
 | `full_access` | Enables full access to the system libraries. This includes `io`, `os`, `file` and parts of the `debug` library. | `false`   | `true/false` |
+
+> Network access is controlled **separately** by the `HttpEnabled` option (and the `HttpAllowedHosts` allowlist), so scripts can make outbound web requests without being granted full filesystem/OS access. See [HTTP Requests](https://github.com/tayjay/SCriPt/wiki/Http-Requests).
+
 ## Examples
 
 If you have enabled the `full_access` config option, you can use the following examples to see what is possible.

@@ -106,6 +106,19 @@ See the [Events](https://github.com/tayjay/SCriPt/wiki/Events) page for the full
 
 ---
 
+### Http
+For making outbound HTTP requests. **Disabled by default** — set `HttpEnabled` in the config. See [HTTP Requests](https://github.com/tayjay/SCriPt/wiki/Http-Requests) for the full lifecycle guide.
+
+| Type | Function   | Arguments                                                                     |
+|------|------------|-------------------------------------------------------------------------------|
+| void | Http.Get   | string url <br/> Closure callback                                             |
+| void | Http.Post  | string url <br/> string body <br/> Closure callback                           |
+| void | Http.Post  | string url <br/> string body <br/> string contentType <br/> Closure callback  |
+
+The callback receives `(success, body, status)` and runs on the main thread once the response arrives.
+
+---
+
 ### Lobby
 For controlling the pre-game lobby.
 

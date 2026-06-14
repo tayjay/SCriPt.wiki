@@ -38,6 +38,8 @@ Once you're ready, you can go to [Getting Started](https://github.com/tayjay/SCr
 - [Type Conversions](https://github.com/tayjay/SCriPt/wiki/Type-Conversions) — passing tables and enum names
 - [Server Specific Settings](https://github.com/tayjay/SCriPt/wiki/SSSettings) — client-side settings & keybinds
 - [Dummies](https://github.com/tayjay/SCriPt/wiki/Dummies) — spawning and controlling NPCs
+- [HTTP Requests](https://github.com/tayjay/SCriPt/wiki/Http-Requests) — making outbound web requests
+- [Debugging & Diagnostics](https://github.com/tayjay/SCriPt/wiki/Debugging) — VS Code debugger and performance stats
 - [Extensions](https://github.com/tayjay/SCriPt/wiki/Extensions) — using other plugins and your own types
 - [Example Scripts](https://github.com/tayjay/SCriPt/wiki/Example-Scripts) — complete sample scripts
 - [Dangerous Features](https://github.com/tayjay/SCriPt/wiki/Dangerous) — `full_access` and what it unlocks

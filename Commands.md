@@ -31,6 +31,10 @@
 - Description: Unloads a currently-loaded script by name.
 - Permission: `script.disable`
 - Usage: `lua disable <script_name>`
+## - `stats`
+- Description: Shows performance statistics for a loaded script (requires `EnablePerformanceStats` in the config). See [Debugging & Diagnostics](https://github.com/tayjay/SCriPt/wiki/Debugging).
+- Permission: `script.stats`
+- Usage: `lua stats <script_name>`
 
 > Script names are the file name **without** the `.lua` extension (the same names shown by `lua list`).
 
