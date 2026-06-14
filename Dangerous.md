@@ -14,6 +14,10 @@ Legitimate uses could include:
 - Dynamically updating configuration files
 - Dynamically add missed class references to Scripts
 
+Enabling `full_access` also:
+- Allows `Server.RACommand` / `Server.RACommandAs` to run RemoteAdmin commands as the server console (these are blocked otherwise).
+- Removes the guard on `SCriPt.RegisterType` / `SCriPt.AddStaticGlobal`. While sandboxed, those refuse to register core framework types (`System.*`, `mscorlib`, `Microsoft.*`, `Mono.*`) so scripts can't reach `System.IO`, reflection, process, or networking APIs. With full access, any type can be registered.
+
 Each of these can easily be abused.
 
 **You have been warned!**

@@ -26,6 +26,23 @@ Please review the reminders below for more information on safety.
 
 Once you're ready, you can go to [Getting Started](https://github.com/tayjay/SCriPt/wiki/Getting-Started)
 
+## Documentation
+
+- [Getting Started](https://github.com/tayjay/SCriPt/wiki/Getting-Started) — install and write your first script
+- [Globals](https://github.com/tayjay/SCriPt/wiki/Globals) — the global variables available to every script
+- [Events](https://github.com/tayjay/SCriPt/wiki/Events) — every event and its arguments
+- [Commands](https://github.com/tayjay/SCriPt/wiki/Commands) — built-in commands and creating your own
+- [Coroutines](https://github.com/tayjay/SCriPt/wiki/Coroutines) — delayed and repeated execution
+- [Data](https://github.com/tayjay/SCriPt/wiki/Data) — persisting data between restarts
+- [Libraries](https://github.com/tayjay/SCriPt/wiki/Libraries) — sharing code with `require`
+- [Type Conversions](https://github.com/tayjay/SCriPt/wiki/Type-Conversions) — passing tables and enum names
+- [Server Specific Settings](https://github.com/tayjay/SCriPt/wiki/SSSettings) — client-side settings & keybinds
+- [Dummies](https://github.com/tayjay/SCriPt/wiki/Dummies) — spawning and controlling NPCs
+- [Extensions](https://github.com/tayjay/SCriPt/wiki/Extensions) — using other plugins and your own types
+- [Example Scripts](https://github.com/tayjay/SCriPt/wiki/Example-Scripts) — complete sample scripts
+- [Dangerous Features](https://github.com/tayjay/SCriPt/wiki/Dangerous) — `full_access` and what it unlocks
+- [VSR Compliance](https://github.com/tayjay/SCriPt/wiki/VSR-Compliance) — staying within the Verified Server Rules
+
 ## Important Reminders
 
 - Back up important data before executing any new or unknown scripts.

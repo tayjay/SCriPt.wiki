@@ -23,26 +23,51 @@
 - Description: Generates documentation for the SCriPt API in the `SCriPt/Docs` directory.
 - Permission: `script.docs`
 - Usage: `lua docs`
+## - `enable`
+- Description: Loads a script by name from the script folders.
+- Permission: `script.enable`
+- Usage: `lua enable <script_name>`
+## - `disable`
+- Description: Unloads a currently-loaded script by name.
+- Permission: `script.disable`
+- Usage: `lua disable <script_name>`
+
+> Script names are the file name **without** the `.lua` extension (the same names shown by `lua list`).
 
 
 # Creating Custom Commands
 SCriPt allows you to create custom commands that players can use in-game. These commands can be used to perform any action you would like. 
 
 When creating a command, make sure it is inside a module. It can be a shared module with the rest of your code or its own. The command is registered when the module is loaded.
+
+The recommended way is the **spec-table** form, which uses named fields so you never have to remember argument order:
 ```lua
 cmd_module = SCriPt.Mod('MyCommandModule')
-cmd_module.command = SCriPt.Command(
-    CommandType.RemoteAdmin, -- Command Type
-    'mycommand', -- Name
-    {'mycmd'}, -- Alternate names
-    'Description of my command', -- Description
-    'script.mycommand', -- Permission required
-    function(args, sender) -- Function to run when called
+cmd_module.command = SCriPt.Command{
+    type = CommandType.RemoteAdmin,         -- Command Type
+    name = 'mycommand',                     -- Name
+    aliases = {'mycmd'},                    -- Alternate names
+    description = 'Description of my command',
+    permission = 'script.mycommand',        -- Permission required
+    execute = function(args, sender)        -- Function to run when called
         return {
             response = "Hello from my command!",
             result = true
         }
     end
+}
+```
+Only `name` and `execute` are required; everything else is optional (`type` defaults to `RemoteAdmin`).
+
+The older **positional** form is also still supported — just be careful with the argument order:
+```lua
+cmd_module.command = SCriPt.Command(
+    CommandType.RemoteAdmin,   -- type
+    'mycommand',               -- name
+    {'mycmd'},                 -- aliases
+    'Description of my command',
+    'script.mycommand',        -- permission
+    function(args, sender) return { response = "Hello!", result = true } end
 )
 ```
 - Available Command Types:
@@ -60,8 +85,8 @@ cmd_module.command = SCriPt.Command(
   - Leave empty if no permission is required.
 - Execute:
   - Define or reference a function that takes two arguments:
-    - `args`: A table containing the arguments passed to the command.
-    - `sender`: The player who sent the command (CommandSender).
+    - `args`: A table of the arguments passed to the command. `args[1]` is the first argument **after** the command name, `args[2]` the second, and so on. Use `#args` for the count.
+    - `sender`: The sender of the command. `sender.Player` is the `Player` who ran it (nil for the server console), `sender.Name` is their display name, and `sender.Respond(message, success)` sends them a reply.
   - Must return a table with:
     - `response`: A string that will be sent back to the player.
     - `result`: A boolean indicating whether the command was successful or not.

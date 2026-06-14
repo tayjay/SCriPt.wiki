@@ -1,78 +1,131 @@
-## Readding Skeleton
+# Example Scripts
 
-```lua 
--- Start by creating a table to hold our functions
-scp3114 = SCriPt:Module('Scp3114')
+A collection of small, complete scripts showing common patterns. Drop these in `SCriPt/Scripts/global` unless noted otherwise.
 
--- Load function, called when the script is loaded
-function scp3114:load()
-    -- Add the function to the event
-    Events.Server.RoundStarted:add(scp3114.onRoundStarted)
-end
+> **Convention reminder:** define event callbacks with a **dot** (`function mod.fn(args)`), not a colon. A colon adds a hidden `self` parameter and your `args` would arrive as `nil`. Use `mod.on(event, callback)` to register listeners that are cleaned up automatically when the script unloads.
 
--- Unload function, called when the script is unloaded
-function scp3114:unload()
-    -- Remove the function from the event
-    Events.Server.RoundStarted:remove(scp3114.onRoundStarted)
-end
+## Re-adding the Skeleton (SCP-3114)
 
--- Function called when the round starts
-function scp3114:onRoundStarted()
-    -- Get a random number between 1 and 100
-    local chance = math.random(1, 100)
-    -- If the number is less than or equal to 25
-    if chance <= 25 then
-        -- Get a random player
-        local player = Player.Random()
-        -- Change the player's role to Scp3114
-        player:SetRole(RoleTypeId.Scp3114)
-    end
-end
-```
-
-Put this in a file ```Scp3114.lua```. 
-Place the file in ```Scripts``` and it will run when the server starts.
-
-## Custom Commands
-
-By specifying some key variables into your script table you can tell SCriPt that it should be loaded as a command. These commands are registered to RemoteAdmin or the client `~` and will have a help entry and auto-complete like any plugin command.
-
-Here is an example of a command that will list all the words CASSIE can say.
+Give Class-D a chance to spawn as SCP-3114 at the start of each round.
 
 ```lua
-cassiewords = SCriPt:Module('CassieWords')
-cassiewords.command = SCriPt:Command(
-    CommandType.Client, -- This is a client command
-    'cassiewords', -- The command name
-    {'cwords'}, -- Aliases for the command
-    'Get a list of words CASSIE can say.', -- Description of the command
-    '', -- No permissions required for this command
-    cassiewords.execute
-)
+-- Create a module to hold our functions
+scp3114 = SCriPt.Module('Scp3114')
 
-function cassiewords:execute(args,sender)
-    local words = Cassie:GetAllWords()
-    local output = ''
-    for i=1, #words do
-        output = output .. ', ' .. words[i]
+function scp3114.load()
+    -- mod.on auto-removes the listener when the script unloads
+    scp3114.on(Events.Server.RoundStarted, scp3114.onRoundStarted)
+end
+
+function scp3114.onRoundStarted()
+    local chance = math.random(1, 100)
+    if chance <= 25 then
+        local player = Players.Random()
+        if player ~= nil then
+            player:SetRole(RoleTypeId.Scp3114)
+        end
     end
-    return {
-        response=output,
-        result=true
-    }
 end
 ```
 
-Note that there are some strict requirements when making a command object.
-- First, like any other script it will be contained in a global table.
-- The table should contain a `command_type` field, which can be either `Client` or `RemoteAdmin`. If not specified, `RemoteAdmin` will be selected.
-- The table must contain a `command` field, which is the command name.
-- An optional table `aliases` can be added to provide additional command names.
-- An optional string `description` can be added to provide a description of the command for the help display.
-- An optional string `permissions` can be added which will check the EXILED permission list for whether an RemoteAdmin command be be ran.
-  - Client commands are always allowed.
-  - If no permissions are supplied, they will be ignored.
-- The function `execute` must be defined.
-  - The function must take two arguments, `args`(string[]) and `sender`(CommandSender).
-  - The function must return a table with a `response` and a `result` field.
+## A custom command
 
+By creating a `SCriPt.Command` inside a module, you register a command with RemoteAdmin or the client `~` console — complete with a help entry and auto-complete like any plugin command.
+
+This client command lists every word CASSIE can say:
+
+```lua
+cassiewords = SCriPt.Module('CassieWords')
+
+cassiewords.command = SCriPt.Command{
+    type = CommandType.Client,              -- A client (~) command
+    name = 'cassiewords',
+    aliases = { 'cwords' },
+    description = 'Get a list of words CASSIE can say.',
+    permission = '',                         -- No permission required
+    execute = function(args, sender)
+        local words = Cassie.GetAllWords()
+        return {
+            response = table.concat(words, ', '),
+            result = true
+        }
+    end
+}
+```
+
+See the [Commands](https://github.com/tayjay/SCriPt/wiki/Commands) page for the full command reference (including the older positional form).
+
+## Sharing code with a library
+
+Put reusable helpers in `Scripts/lib` and `require` them from your scripts. Create `Scripts/lib/announce.lua`:
+
+```lua
+local announce = {}
+
+function announce.toScps(message)
+    for _, p in pairs(Players.ByTeam("SCPs")) do
+        p.SendBroadcast(message, 5)
+    end
+end
+
+return announce
+```
+
+Then use it from a script in `Scripts/global`:
+
+```lua
+local announce = require("announce")
+
+motd = SCriPt.Module('Motd')
+
+function motd.load()
+    motd.on(Events.Server.RoundStarted, function()
+        announce.toScps("Good luck — the humans are coming.")
+    end)
+end
+```
+
+See the [Libraries](https://github.com/tayjay/SCriPt/wiki/Libraries) page for more.
+
+## Passing tables and enum names
+
+Thanks to [type conversions](https://github.com/tayjay/SCriPt/wiki/Type-Conversions), you can pass Lua tables where Unity types are expected, and enum names as strings:
+
+```lua
+teleporter = SCriPt.Module('Teleporter')
+
+teleporter.command = SCriPt.Command{
+    type = CommandType.RemoteAdmin,
+    name = 'tpup',
+    description = 'Teleport yourself 5 metres up and become a Tutorial.',
+    permission = 'script.tpup',
+    execute = function(args, sender)
+        local player = sender.Player
+        if player == nil then
+            return { response = 'Run this in-game.', result = false }
+        end
+        player:SetRole("Tutorial")                 -- string -> RoleTypeId
+        local p = player.Position
+        player.Position = { p.x, p.y + 5, p.z }    -- table -> Vector3
+        return { response = 'Up you go!', result = true }
+    end
+}
+```
+
+## Persisting data
+
+Use the [Data](https://github.com/tayjay/SCriPt/wiki/Data) store to keep values (including tables) between restarts:
+
+```lua
+stats = SCriPt.Module('Stats')
+stats.data = Data.Get('stats')
+
+function stats.load()
+    stats.on(Events.Server.RoundEnded, stats.onRoundEnded)
+end
+
+function stats.onRoundEnded()
+    stats.data['rounds_played'] = (stats.data['rounds_played'] or 0) + 1
+    print("Rounds played so far: " .. stats.data['rounds_played'])
+end
+```

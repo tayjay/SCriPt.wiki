@@ -20,7 +20,7 @@ The full rules can be found [here](https://scpslgame.com/Verified_server_rules.p
 - VSR 3.18 do not use this plugin to excessively spam a player's GameConsole or the RemoteAdmin console. Be careful of how often you are sending responses to players.
 - VSR 6.1 do not modify or block the Global Badge of a player.
 - VSR 8.3.1 do not use this plugin to cause physical harm to a player such as loud noses or flashing lights.
-- VSR 8.3.2 you must report your server as modded (This is a requirement of EXILED as well)
+- VSR 8.3.2 you must report your server as modded (This is a requirement of LabAPI as well)
 - VSR 8.3.4 Automated kicks and bans must be clearly described to the player.
 - VSR 8.4 do not share the secret part of a player's auth token or IP with anyone.
 - VSR 8.6 Do not use this plugin to initiate a DoS attack against players or other servers.

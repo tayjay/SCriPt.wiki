@@ -44,6 +44,10 @@ end)
 
 `coroutine.yield` can currently only be used in CallCoroutine, if you want to use `CallDelayed` and have a break in it use `CallCoroutine` and start function with `coroutine.yield(delay)`
 
+A coroutine finishes when its function **returns**. `coroutine.yield(seconds)` pauses it for that many seconds; `coroutine.yield(0)` (or no argument) waits a single frame.
+
+> **Long-running loops are safe.** If a coroutine runs too long without yielding, it is automatically pre-empted and resumed on the next frame, so a runaway loop won't hard-freeze the server (this is controlled by the `CoroutineAutoYield` config). You should still `coroutine.yield(...)` inside long loops to spread the work out — see [VSR Compliance](https://github.com/tayjay/SCriPt/wiki/VSR-Compliance).
+
 ## Using Arguments
 These functions can also be called with arguments. The arguments need to be passed along in an object[].
 

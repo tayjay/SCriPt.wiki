@@ -83,22 +83,26 @@ For spawning and controlling dummy players for testing and events.
 ### Events
 For accessing all scriptable event handlers.
 
-| Type                | Variable           | Interaction |
-|---------------------|--------------------|-------------|
-| LuaServerEvents     | Events.Server      | Get         |
-| LuaPlayerEvents     | Events.Player             | Get         |
-| LuaWarheadEvents    | Events.Warhead            | Get         |
-| LuaScp049Events     | Events.Scp049 / Events.Doctor    | Get         |
-| LuaScp096Events     | Events.Scp096 / Events.ShyGuy    | Get         |
-| LuaScp173Events     | Events.Scp173 / Events.Peanut    | Get         |
-| LuaScp106Events     | Events.Scp106 / Events.Larry     | Get         |
-| LuaScp939Events     | Events.Scp939 / Events.Dog       | Get         |
-| LuaScp0492Events    | Events.Scp0492 / Events.Zombie   | Get         |
-| LuaScp914Events     | Events.Scp914             | Get         |
-| LuaObjectiveEvents  | Events.Objective          | Get         |
-| LuaScp079Events     | Events.Scp079             | Get         |
-| LuaScp127Events     | Events.Scp127             | Get         |
-| LuaScp3114Events    | Events.Scp3114 / Events.Skeleton | Get       |
+Event categories are accessed as `Events.<Category>`, and are discovered automatically from LabAPI — new categories appear without a plugin update. The common ones, with their nickname aliases, are:
+
+| Category | Aliases |
+|----------|---------|
+| `Events.Server` | |
+| `Events.Player` | |
+| `Events.Warhead` | |
+| `Events.Objective` | |
+| `Events.Scp049` | `Events.Doctor` |
+| `Events.Scp0492` | `Events.Zombie` |
+| `Events.Scp079` | |
+| `Events.Scp096` | `Events.ShyGuy` |
+| `Events.Scp106` | `Events.Larry` |
+| `Events.Scp127` | |
+| `Events.Scp173` | `Events.Peanut` |
+| `Events.Scp914` | |
+| `Events.Scp939` | `Events.Dog` |
+| `Events.Scp3114` | `Events.Skeleton` |
+
+See the [Events](https://github.com/tayjay/SCriPt/wiki/Events) page for the full list of events and their arguments.
 
 ---
 
@@ -121,6 +125,8 @@ For creating new Unity value types from Lua.
 | Func | New:Vector2     | Static      |
 | Func | New:Quaternion  | Static      |
 | Func | New:Color       | Static      |
+
+> You can often skip `New` entirely: a Lua table like `{x=1, y=2, z=3}` (or `{1, 2, 3}`) is automatically converted to a `Vector3`/`Vector2`/`Quaternion`/`Color` wherever one is expected, and enum values can be passed as strings. See [Type Conversions](https://github.com/tayjay/SCriPt/wiki/Type-Conversions).
 
 ---
 
@@ -152,6 +158,15 @@ For controlling and monitoring the game round.
 | void | Round:Start |          |
 | void | Round:Restart |        |
 | void | Round:End  |           |
+
+| Type | Variable           | Interaction |
+|------|--------------------|-------------|
+| bool | Round.CanRoundEnd  | Get         |
+| bool | Round.InProgress   | Get         |
+| bool | Round.IsLocked     | Get         |
+| bool | Round.IsEnded      | Get         |
+| int  | Round.ExtraTargets | Get/Set     |
+| int  | Round.TargetCount     | Get/Set     |
 
 ---
 
@@ -191,6 +206,8 @@ For retrieving server info and sending remote/local admin commands.
 | void   | Server:SendBroadcast    | string message <br/> ushort duration |
 | void   | Server:Restart          |                                      |
 | void   | Server:Shutdown         |                                      |
+
+> `RACommand` and `RACommandAs` execute RemoteAdmin commands as the server console and require the `full_access` config option to be enabled. See the [Dangerous](https://github.com/tayjay/SCriPt/wiki/Dangerous) page.
 
 ### Settings
 For creating Server Specific Settings.
