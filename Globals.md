@@ -14,25 +14,24 @@ For spawning and interacting with Admin Toys. These are Unity primitive or custo
 
 ---
 
-### Coroutines
+### Timing
 For managing delayed and repeated code execution inside scripts.
 
 | Type            | Function                        | Arguments                                                                                                   |
 |-----------------|----------------------------------|-------------------------------------------------------------------------------------------------------------|
-| CoroutineHandle | Coroutines:CallDelayed           | float delay <br/> Closure closure                                                                           |
-| CoroutineHandle | Coroutines:CallDelayed           | float delay <br/> Closure closure <br/> object[] args                                                       |
-| CoroutineHandle | Coroutines:CallCoroutine         | Closure closure                                                                                             |
-| CoroutineHandle | Coroutines:CallCoroutine         | Closure closure <br/> object[] args                                                                         |
-| CoroutineHandle | Coroutines:RunCoroutine          | Closure closure                                                                                             |
-| CoroutineHandle | Coroutines:RunCoroutine          | Closure closure <br/> object[] args                                                                         |
-| CoroutineHandle | Coroutines:CallContinuously      | float timeframe <br/> Closure closure                                                                       |
-| CoroutineHandle | Coroutines:CallContinuously      | float timeframe <br/> Closure closure <br/> object[] args                                                   |
-| CoroutineHandle | Coroutines:CallPeriodically      | float timeframe <br/> float period <br/> Closure closure                                                    |
-| CoroutineHandle | Coroutines:CallPeriodically      | float timeframe <br/> float period <br/> Closure closure <br/> object[] args                                |
-| void            | Coroutines:Kill                  | CoroutineHandle handle                                                                                      |
-| void            | Coroutines:KillCoroutine         | CoroutineHandle handle                                                                                      |
-| void            | Coroutines:KillAll               |                                                                                                             |
-| float           | Coroutines:WaitForSeconds        | float seconds                                                                                                |
+| CoroutineHandle | Timing:CallDelayed           | float delay <br/> Closure closure                                                                           |
+| CoroutineHandle | Timing:CallDelayed           | float delay <br/> Closure closure <br/> object[] args                                                       |
+| CoroutineHandle | Timing:CallCoroutine         | Closure closure                                                                                             |
+| CoroutineHandle | Timing:CallCoroutine         | Closure closure <br/> object[] args                                                                         |
+| CoroutineHandle | Timing:RunCoroutine          | Closure closure                                                                                             |
+| CoroutineHandle | Timing:RunCoroutine          | Closure closure <br/> object[] args                                                                         |
+| CoroutineHandle | Timing:CallContinuously      | float timeframe <br/> Closure closure                                                                       |
+| CoroutineHandle | Timing:CallContinuously      | float timeframe <br/> Closure closure <br/> object[] args                                                   |
+| CoroutineHandle | Timing:CallPeriodically      | float timeframe <br/> float period <br/> Closure closure                                                    |
+| CoroutineHandle | Timing:CallPeriodically      | float timeframe <br/> float period <br/> Closure closure <br/> object[] args                                |
+| void            | Timing:Kill                  | CoroutineHandle handle                                                                                      |
+| void            | Timing:KillCoroutine         | CoroutineHandle handle                                                                                      |
+| float           | Timing:WaitForSeconds        | float seconds                                                                                                |
 
 ---
 
@@ -107,7 +106,7 @@ See the [Events](https://github.com/tayjay/SCriPt/wiki/Events) page for the full
 ---
 
 ### Http
-For making outbound HTTP requests. **Disabled by default** — set `HttpEnabled` in the config. See [HTTP Requests](https://github.com/tayjay/SCriPt/wiki/Http-Requests) for the full lifecycle guide.
+For making outbound HTTP requests. **Disabled by default** — set `http_enabled` in the config. See [HTTP Requests](https://github.com/tayjay/SCriPt/wiki/Http-Requests) for the full lifecycle guide.
 
 | Type | Function   | Arguments                                                                     |
 |------|------------|-------------------------------------------------------------------------------|
@@ -144,42 +143,23 @@ For creating new Unity value types from Lua.
 ---
 
 ### Players
-For retrieving and interacting with players.
+For retrieving and filtering players. The filters return a Lua table you can iterate with `ipairs`/`pairs` (and `#` for the count).
 
-| Type                          | Function       | Arguments            |
-|-------------------------------|----------------|----------------------|
-| Player                        | Player:ByName  | string name          |
-| Player                        | Player:ByUserId      | string id            |
-| Player                        | Player:ById          | int id               |
-| Player                        | Player:ByNetId       | int netId            |
-| Player                        | Player:ByReferenceHub | ReferenceHub hub   |
-| IReadOnlyCollection<Player>   | Player:ByRole        | RoleTypeId role      |
-| IReadOnlyCollection<Player>   | Player:ByTeam        | Team team            |
-| IReadOnlyCollection<Player>   | Player:ByZone        | FacilityZone zone    |
-| Player                        | Player:Random        |                      |
-| IReadOnlyCollection<Player> | Player:All         |                      |
+| Type                        | Function       | Arguments         |
+|-----------------------------|----------------|-------------------|
+| IReadOnlyCollection<Player> | Players.List   |                   |
+| IReadOnlyCollection<Player> | Players.All    |                   |
+| IReadOnlyCollection<Player> | Players.ByRole | RoleTypeId role   |
+| IReadOnlyCollection<Player> | Players.ByTeam | Team team         |
+| IReadOnlyCollection<Player> | Players.ByZone | FacilityZone zone |
+| Player                      | Players.Random |                   |
+
+`Players.List` excludes the server host. For identity lookups, use LabAPI's own `Player.Get(...)` overloads (by player id, user id, net id, ReferenceHub) and `Player.GetByDisplayName(...)` / `Player.GetByNickname(...)`. The old `Players.ByName`/`ByUserId`/`ById`/`ByNetId`/`ByReferenceHub` still work but are **deprecated** and will be removed in a future version.
 
 ---
 
 ### Round
-For controlling and monitoring the game round.
-
-| Type | Function   | Arguments |
-|------|------------|-----------|
-| void | Round:Lock |           |
-| void | Round:Unlock |         |
-| void | Round:Start |          |
-| void | Round:Restart |        |
-| void | Round:End  |           |
-
-| Type | Variable           | Interaction |
-|------|--------------------|-------------|
-| bool | Round.CanRoundEnd  | Get         |
-| bool | Round.InProgress   | Get         |
-| bool | Round.IsLocked     | Get         |
-| bool | Round.IsEnded      | Get         |
-| int  | Round.ExtraTargets | Get/Set     |
-| int  | Round.TargetCount     | Get/Set     |
+The `Round` global resolves to LabAPI's own `Round` wrapper — round state and control (start/end/restart, lock state, duration, etc.). See [Autocomplete](https://github.com/tayjay/SCriPt/wiki/Autocomplete) for its available members. If you need the raw target count, it's `RoundSummary.singleton.Network_targetCount`.
 
 ---
 
@@ -197,30 +177,23 @@ For creating modules, commands, and registering types in SCriPt.
 ---
 
 ### Server
-For retrieving server info and sending remote/local admin commands.
+The `Server` global resolves to LabAPI's own static `Server` wrapper. It exposes the full server API — `Server.PlayerCount`, `MaxPlayers`, `Tps`, `Port`, `IpAddress`, `FriendlyFire`, `ServerListName`, `SendBroadcast(...)`, `Restart()`, `Shutdown()`, `BanPlayer(...)`, `KickPlayer(...)`, `RunCommand(...)`, and more. See [Autocomplete](https://github.com/tayjay/SCriPt/wiki/Autocomplete) for the available members.
 
-| Type         | Variable                 | Interaction |
-|--------------|--------------------------|-------------|
-| int          | Server.Port              | Get         |
-| string       | Server.Name              | Get         |
-| string       | Server.IpAddress         | Get         |
-| int          | Server.PlayerCount           | Get         |
-| int          | Server.MaxPlayers        | Get         |
-| bool         | Server.IdleModeAvailable | Get/Set     |
-| bool         | Server.IdleModeActive    | Get         |
-| bool         | Server.FriendlyFire      | Get/Set     |
-| List<Player> | Server.RemoteAdmins      | Get         |
+> The SCriPt-specific server-admin escape hatches moved to the [Admin](#admin) global below.
 
-| Type   | Function         | Arguments                            |
-|--------|------------------|--------------------------------------|
-| string | Server:RACommand | string command                       |
-| string | Server:RACommandAs      | string command <br/> Player player   |
-| string | Server:LACommand        | string command                       |
-| void   | Server:SendBroadcast    | string message <br/> ushort duration |
-| void   | Server:Restart          |                                      |
-| void   | Server:Shutdown         |                                      |
+---
 
-> `RACommand` and `RACommandAs` execute RemoteAdmin commands as the server console and require the `full_access` config option to be enabled. See the [Dangerous](https://github.com/tayjay/SCriPt/wiki/Dangerous) page.
+### Admin
+SCriPt-specific server-admin helpers that aren't part of LabAPI's `Server` wrapper.
+
+| Type         | Member             | Arguments / Notes                                                |
+|--------------|--------------------|------------------------------------------------------------------|
+| List<Player> | Admin.RemoteAdmins | (get) players who currently have RemoteAdmin access              |
+| string       | Admin.RACommand    | string command — runs a RemoteAdmin command as the server console |
+| string       | Admin.RACommandAs  | string command <br/> Player player                               |
+| string       | Admin.LACommand    | string command — runs a server-console command                   |
+
+> `Admin.RACommand`, `Admin.RACommandAs`, `Admin.LACommand`, and `Server.RunCommand` require the `full_access` config option. See the [Dangerous](https://github.com/tayjay/SCriPt/wiki/Dangerous) page.
 
 ### Settings
 For creating Server Specific Settings.
@@ -256,18 +229,14 @@ For retrieving server and round time.
 
 
 ### Warhead
-Interacting with the Alpha Warhead system, which is the nuclear warhead in the game.
+The `Warhead` global resolves to LabAPI's own `Warhead` wrapper — Alpha Warhead control (start/stop, lever, cooldown/detonation times, lock state). See [Autocomplete](https://github.com/tayjay/SCriPt/wiki/Autocomplete) for its available members.
 
-| Type         | Variable               | Interaction |
-|--------------|------------------------|-------------|
-| double | Warhead.CooldownTime   | Get/Set     |
-| float | Warhead.DetonationTime | Get/Set     |
-| bool | Warhead.LeverStatus    | Get/Set     |
+---
 
-| Type   | Function       | Arguments                            |
-|--------|----------------|--------------------------------------|
-| void | Warhead:Lock   |                                      |
-| void | Warhead:Unlock |                                    |
-| void | Warhead:Start  |                                    |
-| void | Warhead:Stop   |                                      |
-| void | Warhead:Shake  |                                    |
+### CassieWords
+CASSIE word helpers for scripts. To make CASSIE speak, use the `Cassie` or `Announcer` LabAPI wrapper (`Cassie.Message(...)`, `Cassie.GlitchyMessage(...)`, `Cassie.IsSpeaking`).
+
+| Type     | Function                | Arguments   |
+|----------|-------------------------|-------------|
+| string[] | CassieWords.GetAllWords |             |
+| bool     | CassieWords.IsValidWord | string word |

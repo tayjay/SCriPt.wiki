@@ -1,6 +1,6 @@
 # Type Conversions
 
-To make scripts read more naturally, SCriPt registers a few automatic conversions. They apply **anywhere the C# side expects that type** — method arguments and settable properties alike — so you rarely need helper constructors.
+To make scripts read more naturally, SCriPt registers a few automatic conversions. They apply **anywhere the C# side expects that type** — method arguments and settable properties alike — so you rarely need helper constructors. In the examples below, `player` is an existing Player.
 
 ## Tables → Unity types
 
@@ -29,12 +29,7 @@ The [`New`](https://github.com/tayjay/SCriPt/wiki/Globals#new) global is still a
 
 ## Strings → enums
 
-Where a method or property expects one of these enums, you can pass the value's **name** as a string (case-insensitive):
-
-- `RoleTypeId`
-- `ItemType`
-- `Team`
-- `Faction`
+Where a method or property expects **any** enum (every public LabAPI and base-game enum — `RoleTypeId`, `ItemType`, `Team`, `Faction`, `DoorName`, `FacilityZone`, effect types, …), you can pass the value's **name** as a string (case-insensitive):
 
 ```lua
 player:SetRole("ClassD")          -- same as RoleTypeId.ClassD
@@ -42,4 +37,6 @@ player:AddItem("Coin")            -- same as ItemType.Coin
 local scps = Players.ByTeam("SCPs")
 ```
 
-If the string isn't a valid name for that enum, the call raises a clear error. You can always pass the enum value directly instead (e.g. `RoleTypeId.ClassD`).
+If the string isn't a valid name for that enum, the call raises a clear error (undefined numeric values are rejected too, except for `[Flags]` enums). You can always pass the enum value directly instead (e.g. `RoleTypeId.ClassD`).
+
+> **Caveat:** in the rare case a method is overloaded with both a `string` and an enum parameter in the same position, passing a string becomes ambiguous (both conversions are scored equally), and which overload runs depends on declaration order. Pass the enum value explicitly there.

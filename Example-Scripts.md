@@ -2,51 +2,61 @@
 
 A collection of small, complete scripts showing common patterns. Drop these in `SCriPt/Scripts/global` unless noted otherwise.
 
-> **Convention reminder:** define event callbacks with a **dot** (`function mod.fn(args)`), not a colon. A colon adds a hidden `self` parameter and your `args` would arrive as `nil`. Use `mod.on(event, callback)` to register listeners that are cleaned up automatically when the script unloads.
+You can register everything **directly at the top of the file** — SCriPt auto-removes your events, coroutines, commands, settings, and dummies when the script unloads, so no wrapper table or `load()` is required. You may still wrap a script in a returned table with `load()`/`unload()` when you want deferred init or custom teardown (see [Getting Started](https://github.com/tayjay/SCriPt/wiki/Getting-Started)). Several examples below use each style.
+
+> **Convention reminder:** when you *do* use named callbacks on a table, define them with a **dot** (`function mod.fn(args)`), not a colon — a colon adds a hidden `self` and your `args` would arrive as `nil`. An inline `function(args) ... end` doesn't have this pitfall.
+
+## Welcome message (top-level)
+
+The simplest possible script — no wrapper table, no `load()`. Just register the listener at file scope:
+
+```lua
+Events.Player.Joined.add(function(ev)
+    Server.SendBroadcast("Welcome, " .. ev.Player.DisplayName .. "!", 5)
+end)
+```
 
 ## Re-adding the Skeleton (SCP-3114)
 
-Give Class-D a chance to spawn as SCP-3114 at the start of each round.
+Give Class-D a chance to spawn as SCP-3114 at the start of each round. The short delay lets the initial roles finish spawning first.
 
 ```lua
--- Create a module to hold our functions
-scp3114 = SCriPt.Module('Scp3114')
-
-function scp3114.load()
-    -- mod.on auto-removes the listener when the script unloads
-    scp3114.on(Events.Server.RoundStarted, scp3114.onRoundStarted)
-end
+local scp3114 = {}
 
 function scp3114.onRoundStarted()
     local chance = math.random(1, 100)
     if chance <= 25 then
-        local player = Players.Random()
-        if player ~= nil then
-            player:SetRole(RoleTypeId.Scp3114)
-        end
+        Timing.CallDelayed(1, function()
+            local players = Players.ByRole(RoleTypeId.ClassD)
+            if #players > 0 then
+                local player = players[math.random(1, #players)]
+                player:SetRole(RoleTypeId.Scp3114)
+            end
+        end)
     end
 end
+
+function scp3114.load()
+    Events.Server.RoundStarted.add(scp3114.onRoundStarted)
+end
+
+return scp3114
 ```
 
 ## A custom command
 
-By creating a `SCriPt.Command` inside a module, you register a command with RemoteAdmin or the client `~` console — complete with a help entry and auto-complete like any plugin command.
-
-This client command lists every word CASSIE can say:
+Creating a `SCriPt.Command` registers it with RemoteAdmin or the client `~` console — complete with a help entry and auto-complete. A command doesn't need a module; create it at the top level and it's auto-unregistered on unload:
 
 ```lua
-cassiewords = SCriPt.Module('CassieWords')
-
-cassiewords.command = SCriPt.Command{
+SCriPt.Command{
     type = CommandType.Client,              -- A client (~) command
     name = 'cassiewords',
     aliases = { 'cwords' },
     description = 'Get a list of words CASSIE can say.',
     permission = '',                         -- No permission required
     execute = function(args, sender)
-        local words = Cassie.GetAllWords()
         return {
-            response = table.concat(words, ', '),
+            response = table.concat(CassieWords.GetAllWords(), ', '),
             result = true
         }
     end
@@ -57,7 +67,7 @@ See the [Commands](https://github.com/tayjay/SCriPt/wiki/Commands) page for the 
 
 ## Sharing code with a library
 
-Put reusable helpers in `Scripts/lib` and `require` them from your scripts. Create `Scripts/lib/announce.lua`:
+Put reusable helpers in `Scripts/lib` and `require` them — the exact same shape as a script. Create `Scripts/lib/announce.lua`:
 
 ```lua
 local announce = {}
@@ -76,13 +86,17 @@ Then use it from a script in `Scripts/global`:
 ```lua
 local announce = require("announce")
 
-motd = SCriPt.Module('Motd')
+local motd = {}
 
 function motd.load()
-    motd.on(Events.Server.RoundStarted, function()
-        announce.toScps("Good luck — the humans are coming.")
+    Events.Server.RoundStarted.add(function()
+        Timing.CallDelayed(1, function()
+            announce.toScps("Happy hunting!")
+        end)
     end)
 end
+
+return motd
 ```
 
 See the [Libraries](https://github.com/tayjay/SCriPt/wiki/Libraries) page for more.
@@ -92,9 +106,7 @@ See the [Libraries](https://github.com/tayjay/SCriPt/wiki/Libraries) page for mo
 Thanks to [type conversions](https://github.com/tayjay/SCriPt/wiki/Type-Conversions), you can pass Lua tables where Unity types are expected, and enum names as strings:
 
 ```lua
-teleporter = SCriPt.Module('Teleporter')
-
-teleporter.command = SCriPt.Command{
+SCriPt.Command{
     type = CommandType.RemoteAdmin,
     name = 'tpup',
     description = 'Teleport yourself 5 metres up and become a Tutorial.',
@@ -117,15 +129,17 @@ teleporter.command = SCriPt.Command{
 Use the [Data](https://github.com/tayjay/SCriPt/wiki/Data) store to keep values (including tables) between restarts:
 
 ```lua
-stats = SCriPt.Module('Stats')
+local stats = {}
 stats.data = Data.Get('stats')
-
-function stats.load()
-    stats.on(Events.Server.RoundEnded, stats.onRoundEnded)
-end
 
 function stats.onRoundEnded()
     stats.data['rounds_played'] = (stats.data['rounds_played'] or 0) + 1
     print("Rounds played so far: " .. stats.data['rounds_played'])
 end
+
+function stats.load()
+    Events.Server.RoundEnded.add(stats.onRoundEnded)
+end
+
+return stats
 ```

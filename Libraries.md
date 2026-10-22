@@ -14,7 +14,7 @@ Files in `lib/` are **not** run as scripts on their own (unlike files in `global
 
 ## Writing a library module
 
-A library module is a normal Lua file that **returns a value** (usually a table of functions). For example, create `Scripts/lib/util.lua`:
+A library module is a normal Lua file that **returns a value** (usually a table of functions). This is the **same shape as a script** — a script is just a module SCriPt loads automatically (and whose optional `load()`/`unload()` it calls), but a required library's `load()`/`unload()` functions are not called automatically. For example, create `Scripts/lib/util.lua`:
 
 ```lua
 local util = {}
@@ -37,15 +37,17 @@ In any script in `global/` or `<port>/`, call `require` with the module name (no
 ```lua
 local util = require("util")   -- loads Scripts/lib/util.lua
 
-greeter = SCriPt.Module('Greeter')
+local greeter = {}
 
 function greeter.load()
-    greeter.on(Events.Player.Joined, greeter.onJoined)
+    Events.Player.Joined.add(greeter.onJoined)
 end
 
 function greeter.onJoined(args)
     util.greet(args.Player)
 end
+
+return greeter
 ```
 
 ## Name resolution
@@ -58,10 +60,10 @@ end
 | `require("util")` | `lib/util/init.lua` |
 | `require("combat.aim")` | `lib/combat/aim.lua` (a `.` becomes a folder separator) |
 
-The result is **cached** — requiring the same module again returns the same value without re-running the file, so modules can safely hold shared state.
+The result is **cached within each script** — requiring the same module again in that script returns the same value without re-running the file. Each script has its own Lua state, so separate scripts get separate copies of the module.
 
 ## Sandbox notes
 
 - `require` is available to scripts even while sandboxed.
 - For safety, resolution is locked to the `lib/` folder — you cannot `require` a path outside it (no `..` traversal, no absolute paths).
-- The broader loaders (`dofile`, `loadfile`, `load`) are **disabled** while sandboxed; only `require` is available. They are re-enabled with the `full_access` config option (see [Dangerous](https://github.com/tayjay/SCriPt/wiki/Dangerous)).
+- The broader loaders (`dofile`, `loadfile`, `load`) are **disabled** while sandboxed; only `require` is available. They are re-enabled with the `full_access` config option, but file loaders still stay within the `Scripts` folder (see [Dangerous](https://github.com/tayjay/SCriPt/wiki/Dangerous)).

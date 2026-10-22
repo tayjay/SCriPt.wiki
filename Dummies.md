@@ -32,7 +32,7 @@ Returns a `Table` of strings that represent the actions available to the dummy. 
 | Player | dummy     |
 | String | action    |
 
-Run a single action on the dummy. This will wait for the action to complete before returning. See "Actions" below for more information.
+Run a single action on the dummy and return its wait value. Use `Dummy.ActionSequence` to wait between actions. See "Actions" below for more information.
 
 ### ActionSequence
 | Type   | Parameter |
@@ -98,9 +98,9 @@ Jump
 These can be ran using the `Dummy.Action` function if you want to run a single action, or you can use the `Dummy.ActionSequence` function to run a sequence of actions.
 
 I have also added some custom actions to make things easier:
-```lua
+```text
 WaitSeconds_X -- Wait for X seconds (accepts decimal values)
-Hold_ItemType -- Hold the specified item type, if in inventory (e.g. Hold_Scp500, Hold_None)
+Hold_ItemType -- Hold the specified item type, if in inventory (e.g. Hold_Scp500)
 Drop -- Drop the currently held item
 Emotion_EmotionPresetType -- Set the emotion of the dummy to the specified EmotionPresetType (e.g. Emotion_Happy)
 ```
@@ -141,14 +141,19 @@ local sequence = { -- Step 0: Define the sequence of actions for the dummy to pe
 }
 
 local function execute_npc_command(args, sender) -- Step 3: This function will be called when the 'npc' remote admin command is ran.
+    local player = sender.Player
+    if player == nil then
+        return { response = 'Run this in-game.', result = false }
+    end
     Timing:RunCoroutine(function()  -- Step 4: Use a coroutine to run the command over time.
         local dummy = Dummy.Spawn('Controlled') -- Spawn a new dummy
         coroutine.yield(3) -- Wait a few seconds for it to join.
         dummy.SetRole(RoleTypeId.ClassD) -- Set its role to Class D
-        dummy.Position = sender.Player.Position -- Set the dummy's position to the sender's position
+        dummy.Position = player.Position -- Set the dummy's position to the sender's position
         coroutine.yield(1) -- Wait a second to ensure the dummy is ready
         Dummy.ActionSequence(dummy,sequence) -- Step 5: Run the action sequence on the dummy. This happens asynchronously, so it will not block the command from returning.
     end)
+    return { response = 'Dummy spawned.', result = true }
 end
 
 npc_mod = SCriPt.Mod('NPC') -- Step 1. Create a module for the NPC commands

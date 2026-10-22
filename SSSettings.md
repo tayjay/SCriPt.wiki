@@ -34,21 +34,22 @@ Every Setting object when created is assigned a unique ID. If you want to know t
 
 
 # Creating a Setting
-To create a setting, you need to create a `SCriPt.Settings` object inside of a module.
+Create a `SCriPt.Settings` object in a script. Define the callback before passing it.
 
 ```lua
-settings_example = SCriPt:Module('SettingsExample')
+local settings_example = {}
 
--- Define the callback BEFORE passing it
-function settings_example.settings_callback(player, SettingId)
-    if SettingId == settings_example.settings['example_button'].SettingId then
-        Server:SendBroadcast("You pressed the example button!")
+function settings_example.settings_callback(player, settingId)
+    if settingId == settings_example.settings['example_button'].SettingId then
+        Server.SendBroadcast("You pressed the example button!", 5)
     end
 end
 
 settings_example.settings = SCriPt.Settings({
-    header = Settings:GroupHeader('Example Settings'),
-    example_button = Settings:Button('Example Button', 'Button')
+    header = Settings.GroupHeader('Example Settings'),
+    example_button = Settings.Button('Example Button', 'Button')
 }, settings_example.settings_callback)
+
+return settings_example
 ```
 ![img.png](img.png)

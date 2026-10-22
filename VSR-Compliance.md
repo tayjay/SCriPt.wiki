@@ -13,6 +13,7 @@ The full rules can be found [here](https://scpslgame.com/Verified_server_rules.p
             coroutine.yield(Timing.WaitForOneFrame) -- Separate the work over time.
         end
     end
+    Timing.CallCoroutine(heavyWorkload)
     ```
 - VSR 3.8 do not apply coloured badged that are not approved.
 - VSR 3.12 do not use this plugin to state false information such as impersonating NorthWood staff.
@@ -28,10 +29,12 @@ The full rules can be found [here](https://scpslgame.com/Verified_server_rules.p
 - VSR 8.9 you cannot kick a player for enabling DoNotTrack
 - VSR 8.11 You must honor the privacy settings a player has sent to the server. Be mindful of what data you store. This can be found under the `Player#DoNotTrack` variable. If it is true you cannot store information about a player such as their Name/ID/IP attached to a currency. Always have a fallback if a player does not wish to be tracked.
     ```lua
+    local PlayerPoints = {}
+
     function PlayerPoints.Give(player, amount)
         if player.DoNotTrack then -- If the player has opted out of tracking
             print("Player " .. player.Nickname .. " has opted out of tracking.")
-            player.ShowHint("Due to your privacy settings, we cannot track your points.")
+            player:SendHint("Due to your privacy settings, we cannot track your points.")
             return
         end
         -- Your code here

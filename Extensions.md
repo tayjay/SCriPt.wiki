@@ -9,10 +9,10 @@ There are four approaches, from simplest to most involved.
 The easiest way to interact with another plugin is to call the RemoteAdmin commands it already provides:
 
 ```lua
-Server.RACommand("mycommand arg1 arg2")
+Admin.RACommand("mycommand arg1 arg2")
 ```
 
-These run as the server console, so they bypass most permission checks. Because of that, `RACommand`/`RACommandAs` require the `full_access` config option (see [Dangerous](https://github.com/tayjay/SCriPt/wiki/Dangerous)).
+`Admin.RACommand` runs as the server console, so it bypasses most permission checks. `Admin.RACommandAs` runs as the supplied player. Because of that, `Admin.RACommand`/`Admin.RACommandAs` require the `full_access` config option (see [Dangerous](https://github.com/tayjay/SCriPt/wiki/Dangerous)).
 
 ## 2. Share Lua code with `require`
 
@@ -36,30 +36,41 @@ SCriPt.RegisterType("PlayerRoles.PlayableScps.Scp173.Scp173Role, Assembly-CSharp
 SCriPt.AddStaticGlobal("SomePlugin.Api.MyApi, SomePlugin", "MyApi")
 ```
 
-> **Sandbox guard:** while sandboxed (the default), `RegisterType`/`AddStaticGlobal` refuse to register core framework types — anything in `System.*`, `mscorlib`, `Microsoft.*`, or `Mono.*` — so scripts can't reach `System.IO`, reflection, process, or networking APIs. Enable `full_access` to lift this restriction (see [Dangerous](https://github.com/tayjay/SCriPt/wiki/Dangerous)).
+> **Sandbox guard:** while sandboxed (the default), `RegisterType`/`AddStaticGlobal` refuse to register core framework and host infrastructure types — including `System.*`, `mscorlib`, `Microsoft.*`, `Mono.*`, and loader/configuration types — blocking their direct registration from Lua. Enable `full_access` to lift this restriction (see [Dangerous](https://github.com/tayjay/SCriPt/wiki/Dangerous)).
 
-### LabAPI extension methods
+### Extension methods (instance-level helpers)
 
-SCriPt also registers LabAPI's extension-method classes (`PermissionsExtensions`, `RoleExtensions`, `LinqExtensions`), so their helpers are available on the relevant types — for example permission checks (`HasPermissions`, `HasAnyPermission`) and role helpers (`IsScp`, `IsNtf`, `GetFullName`).
+SCriPt automatically discovers and registers **every** static class that contains `[Extension]` methods across LabAPI, the base game, SCriPt, and **any loaded plugin** — so those helpers are callable directly on the value they extend. For example:
+
+```lua
+player:HasPermissions("myplugin.feature")   -- LabAPI permission helpers (extend Player)
+if player.Role:IsScp() then                -- LabAPI role helpers (extend RoleTypeId)
+    -- Your code here
+end
+```
+
+This works for classes, and for enums (like `RoleTypeId`). If another plugin adds an extension method to a type scripts already use (e.g. a method on `Player`), it becomes callable as `player:TheirMethod(...)` with no extra setup — just have the plugin loaded.
+
+(Extension methods that extend a collection type, like LINQ's `MinBy`/`MaxBy` on `IEnumerable`, only apply when the collection is exposed as userdata; most collections are surfaced to Lua as tables, so prefer Lua-side iteration for those.)
 
 ## 4. Connect your own plugin (for plugin developers)
 
 If you maintain a C# LabAPI plugin, you can register your own types and globals directly so server owners can script against them.
 
-1. Reference `SCriPt.LabAPI.dll` in your project. (You do **not** need to reference MoonSharp — but you may if you want finer control with `[MoonSharpUserData]`/`[MoonSharpHidden]` attributes.)
-2. Give your plugin a `LoadPriority` **lower** than SCriPt's (which is `High`) but it will still run before scripts load — `Medium` or `Low` works well. This guarantees `SCriPt.Instance` exists and your types are registered before any script runs.
+1. Reference `SCriPt.dll` in your project. (You do **not** need to reference MoonSharp — but you may if you want finer control with `[MoonSharpUserData]`/`[MoonSharpHidden]` attributes.)
+2. Give your plugin a priority that runs before SCriPt (which uses `255`, after `Lowest`) — `Medium` or `Low` works well. Register your types in `Enable()` so they are available when SCriPt loads scripts.
 3. In your plugin's `Enable`, register what you need:
 
 ```csharp
-using SCriPt.LabAPI;
+using ScriptApi = SCriPt.Plugin;
 
 // Register a type for use in Lua
-SCriPt.RegisterType<MyCustomType>();
-SCriPt.RegisterType(typeof(MyCustomType));
+ScriptApi.RegisterType<MyCustomType>();
+ScriptApi.RegisterType(typeof(MyCustomType));
 
 // Expose a class of static members as a named Lua global (e.g. "MyApi")
-SCriPt.RegisterGlobal<MyApi>("MyApi");
-SCriPt.RegisterGlobal("MyApi", typeof(MyApi));
+ScriptApi.RegisterGlobal<MyApi>("MyApi");
+ScriptApi.RegisterGlobal("MyApi", typeof(MyApi));
 ```
 
 A global class is just a class of public static members:

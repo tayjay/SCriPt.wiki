@@ -1,4 +1,4 @@
-Coroutines are a way to run code in parallel with the main thread. 
+Coroutines are a way to spread code across frames on the main thread.
 This can be useful for:
 - running code that takes a long time to complete
 - running code that needs to wait for a certain condition to be met
@@ -46,7 +46,7 @@ end)
 
 A coroutine finishes when its function **returns**. `coroutine.yield(seconds)` pauses it for that many seconds; `coroutine.yield(0)` (or no argument) waits a single frame.
 
-> **Long-running loops are safe.** If a coroutine runs too long without yielding, it is automatically pre-empted and resumed on the next frame, so a runaway loop won't hard-freeze the server (this is controlled by the `CoroutineAutoYield` config). You should still `coroutine.yield(...)` inside long loops to spread the work out — see [VSR Compliance](https://github.com/tayjay/SCriPt/wiki/VSR-Compliance).
+> **Long-running Lua loops can yield automatically.** With `coroutine_auto_yield` enabled, a coroutine that reaches the operation limit is pre-empted and resumed on the next frame. This does not interrupt a long-running C# call. You should still `coroutine.yield(...)` inside long loops to spread the work out — see [VSR Compliance](https://github.com/tayjay/SCriPt/wiki/VSR-Compliance).
 
 ## Using Arguments
 These functions can also be called with arguments. The arguments need to be passed along in an object[].
@@ -67,10 +67,10 @@ local tag = Timing:CallCoroutine(function()
     print('This will be printed immediately')
     while true do
         print('This will be printed every second')
-        coroutine.yield(Timing.WaitForSeconds(1))
+        coroutine.yield(1)
     end
 end)
-...
+-- Later, when you want to stop it:
 Timing:KillCoroutine(tag)
 ```
 Note: Coroutines are stored per script, and will also be killed when the script is unloaded.

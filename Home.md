@@ -29,6 +29,8 @@ Once you're ready, you can go to [Getting Started](https://github.com/tayjay/SCr
 ## Documentation
 
 - [Getting Started](https://github.com/tayjay/SCriPt/wiki/Getting-Started) — install and write your first script
+- [Script Builder](https://github.com/tayjay/SCriPt/wiki/Script-Builder) — build scripts visually in your browser, no Lua required
+- [Autocomplete](https://github.com/tayjay/SCriPt/wiki/Autocomplete) — editor IntelliSense for the whole API in VS Code
 - [Globals](https://github.com/tayjay/SCriPt/wiki/Globals) — the global variables available to every script
 - [Events](https://github.com/tayjay/SCriPt/wiki/Events) — every event and its arguments
 - [Commands](https://github.com/tayjay/SCriPt/wiki/Commands) — built-in commands and creating your own

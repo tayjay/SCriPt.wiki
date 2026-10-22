@@ -10,8 +10,8 @@ end
 ```
 Then you can subscribe/unsubscribed to the event like so
 ```lua
-Events.Item.KeycardInteracting:add(MyFunction)
-Events.Item.KeycardInteracting:remove(MyFunction)
+Events.Player.InspectingKeycard:add(MyFunction)
+Events.Player.InspectingKeycard:remove(MyFunction)
 ```
 When the event is triggered, your function will be called. Information on what arguments are passed to the function can be found in the event's documentation below.
 
@@ -1912,7 +1912,7 @@ Events related to SCP-127's abilities.
 | `Single` | `ExperienceGain` |
 | `Boolean` | `IsAllowed` |
 
-### GainedExperience
+### GainExperience
 | Type | Name |
 | :--- | :--- |
 | `Scp127Firearm` | `Scp127Item` |
@@ -1925,7 +1925,7 @@ Events related to SCP-127's abilities.
 | `Scp127Tier` | `Tier` |
 | `Boolean` | `IsAllowed` |
 
-### LeveledUp
+### LevelUp
 | Type | Name |
 | :--- | :--- |
 | `Scp127Firearm` | `Scp127Item` |
@@ -2049,14 +2049,14 @@ Events related to SCP-3114's abilities.
 | `Player` | `Player` |
 | `Boolean` | `Forced` |
 
-### StartingDance
+### StartDancing
 | Type | Name |
 | :--- | :--- |
 | `Player` | `Player` |
 | `Byte` | `DanceId` |
 | `Boolean` | `IsAllowed` |
 
-### StartedDance
+### Dance
 | Type | Name |
 | :--- | :--- |
 | `Player` | `Player` |

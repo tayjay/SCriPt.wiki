@@ -15,8 +15,8 @@ Legitimate uses could include:
 - Dynamically add missed class references to Scripts
 
 Enabling `full_access` also:
-- Allows `Server.RACommand` / `Server.RACommandAs` to run RemoteAdmin commands as the server console (these are blocked otherwise).
-- Removes the guard on `SCriPt.RegisterType` / `SCriPt.AddStaticGlobal`. While sandboxed, those refuse to register core framework types (`System.*`, `mscorlib`, `Microsoft.*`, `Mono.*`) so scripts can't reach `System.IO`, reflection, process, or networking APIs. With full access, any type can be registered.
+- Allows `Admin.RACommand` / `Admin.RACommandAs` to run RemoteAdmin commands (these are blocked otherwise). `Admin.RACommand` runs as the server console; `Admin.RACommandAs` runs as the supplied player. `Admin.LACommand` and `Server.RunCommand` also require `full_access`.
+- Removes the guard on `SCriPt.RegisterType` / `SCriPt.AddStaticGlobal`. While sandboxed, those refuse to register core framework and host infrastructure types (`System.*`, `mscorlib`, `Microsoft.*`, `Mono.*`) blocking direct registration of `System.IO`, reflection, process, or networking APIs. With full access, any type can be registered.
 
 Each of these can easily be abused.
 
@@ -26,9 +26,9 @@ Each of these can easily be abused.
 
 | Config Option | Description                                                                                  | Default   | Options |
 |---------------|----------------------------------------------------------------------------------------------|-----------| ------- |
-| `full_access` | Enables full access to the system libraries. This includes `io`, `os`, `file` and parts of the `debug` library. | `false`   | `true/false` |
+| `full_access` | Enables full access to the system libraries. This includes `io`, `os` and parts of the `debug` library. | `false`   | `true/false` |
 
-> Network access is controlled **separately** by the `HttpEnabled` option (and the `HttpAllowedHosts` allowlist), so scripts can make outbound web requests without being granted full filesystem/OS access. See [HTTP Requests](https://github.com/tayjay/SCriPt/wiki/Http-Requests).
+> The `Http` helper is controlled **separately** by the `http_enabled` option (and the `http_allowed_hosts` allowlist), so scripts can make outbound web requests without being granted full filesystem/OS access. See [HTTP Requests](https://github.com/tayjay/SCriPt/wiki/Http-Requests).
 
 ## Examples
 
